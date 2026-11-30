@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Không gian cá nhân và cộng đồng học hỏi dành cho phụ nữ trên 18 tuổi của Tuệ Ngọc."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Tuệ Ngọc | Cộng Đồng Chữa Lành Cho Phụ Nữ 18+</title>
+    <style>
+      :root {
+        --cream: #faf7f2;
+        --cream-soft: #f3eee6;
+        --card: #ffffff;
+        --sage: #496555;
+        --sage-dark: #344b3e;
+        --sage-deep: #2f4438;
+        --sage-soft: #eaf1ec;
+        --earth: #b5694b;
+        --earth-dark: #8f4e35;
+        --ink: #1f2421;
+        --muted: #5c6560;
+        --border: #e7e0d5;
+        --font-serif: "Playfair Display", "Be Vietnam Pro", serif;
+        --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; background: var(--cream); color: var(--ink); font-family: var(--font-sans); }
+      body { margin: 0; min-height: 100vh; background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+      a { color: inherit; text-decoration: none; }
+
+      .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+      .wrap-sm { max-width: 52rem; margin: 0 auto; padding: 0 1.5rem; }
+
+      header.site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgba(231, 224, 213, 0.78); background: rgba(250, 247, 242, 0.9); backdrop-filter: blur(12px); }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; padding-bottom: 1rem; }
+      .brand { display: flex; align-items: center; gap: 0.75rem; }
+      .brand-mark { width: 2.3rem; height: 2.3rem; border-radius: 999px; background: var(--sage-soft); border: 1px solid rgba(73, 101, 85, 0.16); display: flex; align-items: center; justify-content: center; }
+      .brand-name { font-family: var(--font-serif); font-size: 1.18rem; font-weight: 500; }
+      .nav { display: none; align-items: center; gap: 1.75rem; font-size: 0.88rem; color: var(--muted); }
+      .nav a:hover { color: var(--sage-dark); }
+
+      .eyebrow { margin: 0; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
+      .eyebrow-earth { color: var(--earth); }
+
+      .hero { padding-top: 4rem; padding-bottom: 4.5rem; }
+      .hero-grid { display: grid; gap: 3rem; align-items: center; }
+      h1 { margin: 1.15rem 0 0; font-family: var(--font-serif); font-size: clamp(2.2rem, 4.6vw, 3.3rem); line-height: 1.18; font-weight: 500; letter-spacing: -0.015em; }
+      h1 em { font-style: italic; font-weight: 400; color: var(--sage-dark); }
+      .lead { margin: 1.35rem 0 0; max-width: 32rem; font-size: 1.03rem; line-height: 1.82; font-weight: 300; color: var(--muted); }
+      .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.9rem; }
+      .btn-sage { cursor: pointer; border: none; border-radius: 999px; background: var(--sage); color: #fff; padding: 0.82rem 1.65rem; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+      .btn-light { cursor: pointer; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--ink); padding: 0.82rem 1.65rem; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
+      .art-card { border-radius: 2.15rem; border: 1px solid var(--border); background: var(--card); padding: 0.75rem; }
+
+      /* Dải lắng nghe âm thanh & thở chậm */
+      .listen-band { background: var(--sage-deep); color: #f5f2ec; padding: 4.25rem 0; }
+      .listen-grid { display: grid; gap: 2.5rem; align-items: center; }
+      .breath-stage { position: relative; width: 9.5rem; height: 9.5rem; margin: 1.75rem auto 0; display: flex; align-items: center; justify-content: center; }
+      .breath-ring { width: 6.5rem; height: 6.5rem; border-radius: 999px; border: 1px solid rgba(184, 206, 191, 0.45); background: rgba(73, 101, 85, 0.55); transition: transform 4000ms ease-in-out; }
+      .breath-cue { position: absolute; font-family: var(--font-serif); font-style: italic; font-size: 0.95rem; color: #fff; pointer-events: none; }
+      .btn-ghost { margin-top: 1.5rem; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #fff; padding: 0.65rem 1.4rem; font-family: inherit; font-size: 0.86rem; font-weight: 500; }
+      .sound-panel { border-radius: 1.75rem; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.08); padding: 1.75rem; }
+      .sound-btns { margin-top: 1.15rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+      .sound-btn, .stop-btn { cursor: pointer; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.1); color: #fff; padding: 0.5rem 1rem; font-family: inherit; font-size: 0.8rem; font-weight: 500; }
+      .sound-btn.active { background: #fff; color: var(--sage-deep); border-color: #fff; }
+      .stop-btn { border-color: rgba(229, 184, 163, 0.45); color: #f5ddd1; background: transparent; }
+      .clip-links { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid rgba(255, 255, 255, 0.15); display: flex; flex-wrap: wrap; gap: 0.55rem; font-size: 0.78rem; }
+      .clip-pill { border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff; padding: 0.45rem 0.9rem; }
+      .mp3-pill { cursor: pointer; border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.4); color: #f5ddd1; padding: 0.45rem 0.9rem; }
+
+      .section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+      h2 { margin: 0.6rem 0 0; font-family: var(--font-serif); font-size: clamp(1.65rem, 3vw, 2.05rem); line-height: 1.28; font-weight: 500; color: var(--ink); }
+      .pillars { margin-top: 2.75rem; padding-top: 2.25rem; border-top: 1px solid var(--border); display: grid; gap: 2.25rem; }
+      .pillar-num { font-family: var(--font-serif); font-style: italic; font-size: 0.9rem; color: var(--earth); }
+      .pillar h3 { margin: 0.65rem 0 0; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; }
+      .pillar p { margin: 0.6rem 0 0; font-size: 0.9rem; line-height: 1.78; font-weight: 300; color: var(--muted); }
+
+      .practice-band { border-top: 1px solid rgba(231, 224, 213, 0.8); border-bottom: 1px solid rgba(231, 224, 213, 0.8); background: rgba(243, 238, 230, 0.65); padding: 4.5rem 0; }
+      .two-col { display: grid; gap: 2rem; }
+      .panel-white { border-radius: 2rem; border: 1px solid var(--border); background: var(--card); padding: 2rem; }
+      .panel-sage { border-radius: 2rem; background: rgba(234, 241, 236, 0.82); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
+      .check-item { display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; border-radius: 1rem; border: 1px solid rgba(231, 224, 213, 0.85); background: rgba(250, 247, 242, 0.7); padding: 0.85rem 1rem; font-size: 0.88rem; line-height: 1.65; font-weight: 300; }
+      .check-item + .check-item { margin-top: 0.65rem; }
+      .check-item input { margin-top: 0.25rem; accent-color: var(--sage); width: 1rem; height: 1rem; flex-shrink: 0; }
+      .check-result { margin-top: 1.25rem; border-radius: 1rem; background: rgba(234, 241, 236, 0.75); padding: 1rem 1.15rem; font-size: 0.88rem; line-height: 1.7; color: var(--sage-dark); }
+
+      .tabs { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .tab-btn { cursor: pointer; border: none; border-radius: 999px; background: var(--card); color: var(--muted); padding: 0.5rem 1.15rem; font-family: inherit; font-size: 0.85rem; font-weight: 500; }
+      .tab-btn.active { background: var(--sage); color: #fff; }
+      .quote-stage { margin: 1.85rem 0 0; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.68; color: var(--ink); }
+      .quote-stage.hidden { display: none; }
+
+      .posts-grid { margin-top: 2.5rem; display: grid; gap: 1.5rem; }
+      .post-card { cursor: pointer; text-align: left; border-radius: 1.75rem; border: 1px solid var(--border); background: var(--card); padding: 1.85rem; display: flex; flex-direction: column; justify-content: space-between; font-family: inherit; }
+      .post-cat { font-size: 0.75rem; font-weight: 500; color: var(--earth); }
+      .post-card h3 { margin: 0.75rem 0 0; font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.4; font-weight: 500; color: var(--ink); }
+      .post-card p { margin: 0.7rem 0 0; font-size: 0.88rem; line-height: 1.75; font-weight: 300; color: var(--muted); }
+      .post-link { margin-top: 1.5rem; font-size: 0.78rem; font-weight: 500; color: var(--sage-dark); }
+
+      .about-box { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; text-align: center; border-radius: 2rem; border: 1px solid var(--border); background: var(--card); padding: 2.25rem; }
+      .portrait-col { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; flex-shrink: 0; }
+      .avatar-wrap { width: 6rem; height: 6rem; border-radius: 999px; overflow: hidden; border: 2px solid rgba(73, 101, 85, 0.22); background: var(--sage-soft); display: flex; align-items: center; justify-content: center; }
+      .avatar-fallback { font-family: var(--font-serif); font-size: 1.55rem; color: var(--sage-dark); }
+
+      footer.site-footer { margin-top: 4.5rem; border-top: 1px solid rgba(231, 224, 213, 0.85); background: rgba(243, 238, 230, 0.65); padding: 2.5rem 1.5rem; text-align: center; }
+      footer p.foot-note { max-width: 44rem; margin: 0.65rem auto 0; font-size: 0.78rem; line-height: 1.72; font-weight: 300; color: var(--muted); }
+
+      .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(31, 36, 33, 0.48); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1.25rem; }
+      .modal-backdrop.open { display: flex; }
+      .modal-box { width: 100%; max-width: 44rem; max-height: 86vh; overflow-y: auto; border-radius: 1.75rem; background: var(--cream); border: 1px solid var(--border); padding: 2rem; }
+      .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+      .close-btn { cursor: pointer; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--ink); padding: 0.4rem 0.95rem; font-family: inherit; font-size: 0.8rem; }
+      .modal-body { font-size: 0.98rem; line-height: 1.9; font-weight: 300; color: #2f3632; }
+      .modal-body h3 { margin: 1.4rem 0 0.45rem; font-family: var(--font-serif); font-size: 1.22rem; font-weight: 500; color: var(--ink); }
+      .modal-body blockquote { margin: 1.25rem 0; padding: 1rem 1.25rem; background: var(--sage-soft); border-left: 3px solid var(--sage); border-radius: 0 0.85rem 0.85rem 0; font-family: var(--font-serif); font-style: italic; color: var(--sage-dark); }
+
+      @media (min-width: 768px) {
+        .nav { display: flex; }
+        .pillars, .posts-grid { grid-template-columns: repeat(3, 1fr); }
+        .about-box { flex-direction: row; text-align: left; padding: 2.5rem 2.75rem; }
+      }
+      @media (min-width: 1024px) {
+        .hero { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+        .hero-grid { grid-template-columns: 7fr 5fr; }
+        .listen-grid { grid-template-columns: 5fr 7fr; }
+        .two-col { grid-template-columns: 1fr 1fr; }
+        .panel-white, .panel-sage, .sound-panel { padding: 2.25rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="#" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="24" height="24" fill="none">
+              <circle cx="25" cy="34" r="11" fill="#DCE7DF" stroke="#496555" stroke-width="2.6" />
+              <circle cx="39" cy="34" r="11" fill="#F5E6DC" fill-opacity="0.85" stroke="#B5694B" stroke-width="2.6" />
+            </svg>
+          </span>
+          <span class="brand-name">Tuệ Ngọc</span>
+        </a>
+        <nav class="nav" aria-label="Điều hướng chính">
+          <a href="#goc-lang-nghe">Góc lắng nghe</a>
+          <a href="#tinh-than">Lời kêu gọi</a>
+          <a href="#ranh-gioi">Ranh giới</a>
+          <a href="#tu-bai-viet">Tủ bài viết</a>
+          <a href="#ve-toi">Về tôi</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Cộng đồng dành cho phụ nữ trên 18 tuổi · Chữa lành lành mạnh</p>
+            <h1>Chữa lành các mối quan hệ, bắt đầu từ <em>ranh giới bình yên.</em></h1>
+            <p class="lead">
+              Góc nhỏ của <strong style="font-weight: 500; color: var(--ink);">Tuệ Ngọc</strong> dành cho những người phụ nữ trưởng thành — nơi ta chậm lại, lắng nghe cảm xúc và học cách giữ sự kết nối tử tế mà không đánh mất chính mình.
+            </p>
+            <div class="actions">
+              <a href="#goc-lang-nghe" class="btn-sage">Nghe âm thanh &amp; thở chậm</a>
+              <a href="#tu-bai-viet" class="btn-light">Đọc tủ bài chia sẻ</a>
+            </div>
+          </div>
+
+          <div class="art-card">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" style="display:block;width:100%;height:auto;border-radius:1.6rem;" fill="none" role="img" aria-label="Minh họa vòng tròn cộng đồng và đường ranh giới bình yên cho phụ nữ">
+              <defs>
+                <linearGradient id="bgSky" x1="0" y1="0" x2="960" y2="520" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F6F1E9" />
+                  <stop offset="50%" stop-color="#EFF3ED" />
+                  <stop offset="100%" stop-color="#F4EAE0" />
+                </linearGradient>
+                <radialGradient id="warmCenter" cx="0.5" cy="0.48" r="0.42">
+                  <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.96" />
+                  <stop offset="100%" stop-color="#FFFDF9" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="960" height="520" rx="28" fill="url(#bgSky)" />
+              <ellipse cx="480" cy="255" rx="340" ry="215" fill="url(#warmCenter)" />
+              <circle cx="480" cy="260" r="185" stroke="#496555" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="7 8" />
+              <circle cx="315" cy="255" r="88" fill="#DCE7DF" fill-opacity="0.72" stroke="#496555" stroke-width="2" />
+              <circle cx="480" cy="175" r="82" fill="#F8ECE2" fill-opacity="0.82" stroke="#B5694B" stroke-width="2" />
+              <circle cx="645" cy="255" r="88" fill="#E6ECE3" fill-opacity="0.75" stroke="#5E7D6C" stroke-width="2" />
+              <path d="M480 350 V248" stroke="#496555" stroke-width="3" stroke-linecap="round" />
+              <path d="M480 288 C452 284, 434 265, 432 242 C458 242, 476 260, 480 288 Z" fill="#496555" fill-opacity="0.88" />
+              <path d="M480 272 C508 268, 526 249, 528 226 C502 226, 484 244, 480 272 Z" fill="#6A8B78" fill-opacity="0.82" />
+              <path d="M480 250 C464 230, 466 206, 480 190 C494 206, 496 230, 480 250 Z" fill="#B5694B" fill-opacity="0.85" />
+              <path d="M160 398 Q480 368 800 398" stroke="#C8B9A6" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="goc-lang-nghe" class="listen-band">
+        <div class="wrap listen-grid">
+          <div style="text-align: center;">
+            <p class="eyebrow" style="color: #b8cebf;">Khoảng dừng 30 giây</p>
+            <h2 style="color: #fff;">Cùng nhau thở chậm một nhịp</h2>
+            <div class="breath-stage">
+              <div id="breath-ring" class="breath-ring"></div>
+              <span id="breath-cue" class="breath-cue">Sẵn sàng</span>
+            </div>
+            <button id="breath-btn" type="button" class="btn-ghost">Bắt đầu nhịp thở chậm</button>
+            <p style="margin: 0.7rem 0 0; font-size: 0.76rem; font-weight: 300; color: #c8d8ce;">
+              Hít vào 4 giây · Giữ 2 giây · Thở ra chậm 6 giây
+            </p>
+          </div>
+
+          <div class="sound-panel">
+            <p class="eyebrow" style="color: #d7e6dc;">Góc lắng nghe &amp; âm thanh thư giãn</p>
+            <h3 style="margin: 0.45rem 0 0; font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; color: #fff;">
+              Bật âm thanh dịu nhẹ khi bạn cần nghỉ ngơi
+            </h3>
+            <p style="margin: 0.45rem 0 0; font-size: 0.8rem; font-weight: 300; color: #c8d8ce;">
+              Âm thanh thiên nhiên tạo trực tiếp trên trình duyệt — nghe ngay không cần mạng hay tệp nặng:
+            </p>
+
+            <div class="sound-btns">
+              <button type="button" class="sound-btn" data-sound="rain">Tiếng mưa nhẹ</button>
+              <button type="button" class="sound-btn" data-sound="ocean">Sóng biển êm dịu</button>
+              <button type="button" class="sound-btn" data-sound="chime">Âm vang tĩnh tâm</button>
+              <button id="sound-stop" type="button" class="stop-btn">Tắt tiếng</button>
+            </div>
+
+            <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font-size: 0.78rem; color: #d7e6dc;">
+              <span id="sound-status">Đang tắt âm thanh</span>
+              <label style="display: flex; align-items: center; gap: 0.45rem;">
+                <span>Âm lượng</span>
+                <input id="sound-volume" type="range" min="0.05" max="0.8" step="0.05" value="0.3" style="width: 5.5rem;" />
+              </label>
+            </div>
+
+            <div class="clip-links">
+              <a class="clip-pill" href="https://www.youtube.com/results?search_query=10+minute+gentle+breathing+rainforest+sounds" target="_blank" rel="noopener noreferrer">
+                Clip: Thở chậm &amp; mưa rừng 10 phút ↗
+              </a>
+              <a class="clip-pill" href="https://www.youtube.com/results?search_query=nhac+thu+gian+chua+lanh+nhe+nhang+buoi+toi" target="_blank" rel="noopener noreferrer">
+                Clip: Nhạc thư giãn buổi tối ↗
+              </a>
+              <label class="mp3-pill">
+                Nghe tệp âm thanh từ thiết bị
+                <input id="local-mp3-input" type="file" accept="audio/*" style="display: none;" />
+              </label>
+            </div>
+            <audio id="local-mp3-player" controls style="display: none; width: 100%; margin-top: 0.85rem;"></audio>
+          </div>
+        </div>
+      </section>
+
+      <section id="tinh-than" class="wrap section">
+        <div style="max-width: 34rem;">
+          <p class="eyebrow eyebrow-earth">Lời kêu gọi chữa lành lành mạnh</p>
+          <h2>Ba tinh thần giản dị ta cùng nuôi dưỡng</h2>
+        </div>
+        <div class="pillars">
+          <div class="pillar"><span class="pillar-num">01</span><h3>Trung thực khi mệt</h3><p>Cho phép mình chậm lại một nhịp, thay vì cố mỉm cười để chiều lòng tất cả.</p></div>
+          <div class="pillar"><span class="pillar-num">02</span><h3>Tử tế có ranh giới</h3><p>Nói rõ giới hạn để sự quan tâm luôn xuất phát từ tự nguyện, không gồng gánh.</p></div>
+          <div class="pillar"><span class="pillar-num">03</span><h3>Học hỏi không phán xét</h3><p>Lắng nghe và tôn trọng nhịp độ chữa lành riêng của mỗi người phụ nữ.</p></div>
+        </div>
+      </section>
+
+      <section id="ranh-gioi" class="practice-band">
+        <div class="wrap two-col">
+          <div class="panel-white">
+            <p class="eyebrow eyebrow-earth">Tự soi nhanh (không lưu dữ liệu)</p>
+            <h2 style="font-size: 1.55rem;">Đường ranh giới của bạn hôm nay thế nào?</h2>
+            <div style="margin-top: 1.25rem;">
+              <label class="check-item"><input type="checkbox" class="boundary-check" /><span>Gần đây bạn có hay gật đầu nhận lời dù trong lòng thấy quá sức không?</span></label>
+              <label class="check-item"><input type="checkbox" class="boundary-check" /><span>Sau khi giúp ai đó, bạn có đôi lúc thấy nặng lòng hoặc ấm ức âm thầm không?</span></label>
+              <label class="check-item"><input type="checkbox" class="boundary-check" /><span>Khi muốn từ chối một việc nhỏ, bạn có thường thấy áy náy kéo dài không?</span></label>
+            </div>
+            <div id="check-result" class="check-result">
+              Hãy đánh dấu những câu gần với cảm giác của bạn để xem gợi ý thực hành nhỏ hôm nay.
+            </div>
+          </div>
+
+          <div class="panel-sage">
+            <div>
+              <p class="eyebrow">Câu nói dùng ngay</p>
+              <h2 style="font-size: 1.55rem;">Một câu dịu dàng để giữ ranh giới</h2>
+              <div class="tabs" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="gia-dinh">Gia đình</button>
+                <button type="button" class="tab-btn" data-tab="ban-be">Bạn bè</button>
+                <button type="button" class="tab-btn" data-tab="cong-viec">Công việc</button>
+              </div>
+              <p class="quote-stage" data-panel="gia-dinh">“Con cảm ơn cả nhà đã lo cho con. Quyết định này con xin phép tự cân nhắc theo nhịp của mình nhé.”</p>
+              <p class="quote-stage hidden" data-panel="ban-be">“Mình rất quý bạn, nhưng tối nay mình hơi cạn năng lượng. Cho mình nghỉ hôm nay, mai mình gọi lại nhé.”</p>
+              <p class="quote-stage hidden" data-panel="cong-viec">“Hiện mình đang tập trung hai đầu việc chính đến 17 giờ. Phần này mình xin phép xử lý vào sáng mai nhé.”</p>
+            </div>
+            <p style="margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(73, 101, 85, 0.16); font-size: 0.78rem; font-weight: 300; color: var(--sage-dark);">
+              Gợi ý mang tính tham khảo giao tiếp hằng ngày — bạn hãy điều chỉnh theo đúng hoàn cảnh an toàn của mình.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tu-bai-viet" class="wrap section">
+        <p class="eyebrow eyebrow-earth">Tủ bài chia sẻ</p>
+        <h2>Đọc chậm 3 phút mỗi ngày</h2>
+        <div class="posts-grid">
+          <button type="button" class="post-card" data-post="ranh-gioi">
+            <div><span class="post-cat">Bài chia sẻ mở đầu</span><h3>Chữa lành các mối quan hệ bắt đầu từ đường ranh giới rõ ràng</h3><p>Nói ra giới hạn bằng sự dịu dàng không làm tình cảm xa cách — mà giúp hai người ở bên nhau nhẹ nhõm hơn.</p></div>
+            <span class="post-link">Đọc bài (3 phút) →</span>
+          </button>
+          <button type="button" class="post-card" data-post="gia-dinh">
+            <div><span class="post-cat">Mối quan hệ gia đình</span><h3>Giữ sự ấm áp với gia đình mà không đánh mất khoảng thở riêng</h3><p>Yêu thương cha mẹ và người thân không đòi hỏi bạn phải gồng mình giấu hết mệt mỏi hay làm theo mọi kỳ vọng.</p></div>
+            <span class="post-link">Đọc bài (3 phút) →</span>
+          </button>
+          <button type="button" class="post-card" data-post="noi-khong">
+            <div><span class="post-cat">Chăm sóc bản thân</span><h3>Học cách nói “không” dịu dàng mà bớt thấy áy náy</h3><p>Cảm giác hơi ngại khi từ chối chỉ là phản ứng khi bước ra khỏi thói quen cũ — không có nghĩa bạn đang ích kỷ.</p></div>
+            <span class="post-link">Đọc bài (3 phút) →</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="ve-toi" class="wrap-sm" style="padding-bottom: 2rem;">
+        <div class="about-box">
+          <div class="portrait-col">
+            <div class="avatar-wrap">
+              <span class="avatar-fallback">TN</span>
+            </div>
+          </div>
+          <div>
+            <p class="eyebrow eyebrow-earth">Người khởi xướng cộng đồng phụ nữ 18+</p>
+            <h2 style="font-size: 1.55rem; margin-top: 0.35rem;">Tuệ Ngọc</h2>
+            <p style="margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.78; font-weight: 300; color: var(--muted);">
+              Mình tạo không gian nhỏ này dành cho phụ nữ trên 18 tuổi cùng học hỏi về cảm xúc, đường ranh giới và sự kết nối lành mạnh — mong rằng mỗi người ghé qua đều mang về một chút nhẹ nhõm cho các mối quan hệ quanh mình.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500;">
+        Tuệ Ngọc — Cộng Đồng Chữa Lành Lành Mạnh Cho Phụ Nữ 18+
+      </div>
+      <p class="foot-note">
+        Không gian chia sẻ và học hỏi miễn phí dành cho phụ nữ trên 18 tuổi (bản giới thiệu trực tuyến, chưa mở đăng ký nhóm thực địa và không thu thập dữ liệu cá nhân). Nội dung không thay thế trị liệu tâm lý, chẩn đoán y khoa hay tư vấn pháp lý. Khi cần hỗ trợ khẩn cấp tại Việt Nam, liên hệ 113, 115 hoặc 111.
+      </p>
+    </footer>
+
+    <div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-box">
+        <div class="modal-top">
+          <span id="modal-cat" class="eyebrow eyebrow-earth">Bài chia sẻ</span>
+          <button id="close-article-btn" type="button" class="close-btn">Đóng ✕</button>
+        </div>
+        <h2 id="modal-title" style="margin-top: 0;"></h2>
+        <div id="modal-body" class="modal-body" style="margin-top: 1.15rem;"></div>
+      </div>
+    </div>
+
+    <script>
+      // Thở chậm 4-2-6
+      const breathBtn = document.getElementById('breath-btn');
+      const breathRing = document.getElementById('breath-ring');
+      const breathCue = document.getElementById('breath-cue');
+      let breathing = false;
+      let timers = [];
+      const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+      const runCycle = () => {
+        if (!breathing || !breathRing || !breathCue) return;
+        breathCue.textContent = 'Hít vào chậm...';
+        breathRing.style.transitionDuration = '4000ms';
+        breathRing.style.transform = 'scale(1.38)';
+        timers.push(setTimeout(() => { if (breathing) breathCue.textContent = 'Giữ nhẹ...'; }, 4000));
+        timers.push(setTimeout(() => {
+          if (!breathing) return;
+          breathCue.textContent = 'Thở ra thật êm...';
+          breathRing.style.transitionDuration = '6000ms';
+          breathRing.style.transform = 'scale(0.92)';
+        }, 6000));
+        timers.push(setTimeout(() => { if (breathing) runCycle(); }, 12000));
+      };
+      breathBtn?.addEventListener('click', () => {
+        breathing = !breathing;
+        if (breathing) {
+          breathBtn.textContent = 'Dừng nhịp thở';
+          runCycle();
+        } else {
+          clearTimers();
+          breathBtn.textContent = 'Bắt đầu nhịp thở chậm';
+          if (breathCue) breathCue.textContent = 'Sẵn sàng';
+          if (breathRing) { breathRing.style.transitionDuration = '500ms'; breathRing.style.transform = 'scale(1)'; }
+        }
+      });
+
+      // Âm thanh thiên nhiên tạo trực tiếp trên trình duyệt
+      let audioCtx = null;
+      let currentNodes = [];
+      let masterGain = null;
+      const statusEl = document.getElementById('sound-status');
+      const volEl = document.getElementById('sound-volume');
+      const soundBtns = document.querySelectorAll('.sound-btn');
+
+      const stopSound = () => {
+        currentNodes.forEach((n) => {
+          try { n.stop?.(); } catch {}
+          try { n.disconnect?.(); } catch {}
+        });
+        currentNodes = [];
+        soundBtns.forEach((b) => b.classList.remove('active'));
+        if (statusEl) statusEl.textContent = 'Đang tắt âm thanh';
+      };
+
+      const startAmbient = (type, activeBtn) => {
+        stopSound();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = Number(volEl?.value ?? 0.3);
+        masterGain.connect(audioCtx.destination);
+        currentNodes.push(masterGain);
+
+        if (type === 'rain' || type === 'ocean') {
+          const bufferSize = audioCtx.sampleRate * 3;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let lastOut = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            data[i] = (lastOut + 0.02 * white) / 1.02;
+            lastOut = data[i];
+            data[i] *= type === 'rain' ? 2.4 : 3.2;
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+          noise.loop = true;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = type === 'rain' ? 900 : 380;
+
+          if (type === 'ocean') {
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            lfo.frequency.value = 0.12;
+            lfoGain.gain.value = 180;
+            lfo.connect(lfoGain);
+            lfoGain.connect(filter.frequency);
+            lfo.start();
+            currentNodes.push(lfo, lfoGain);
+          }
+
+          noise.connect(filter);
+          filter.connect(masterGain);
+          noise.start();
+          currentNodes.push(noise, filter);
+          if (statusEl) statusEl.textContent = type === 'rain' ? 'Đang phát: Tiếng mưa nhẹ' : 'Đang phát: Sóng biển êm dịu';
+        } else if (type === 'chime') {
+          [261.63, 329.63, 392.0].forEach((f) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            g.gain.value = 0.08;
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start();
+            currentNodes.push(osc, g);
+          });
+          if (statusEl) statusEl.textContent = 'Đang phát: Âm vang tĩnh tâm';
+        }
+        activeBtn?.classList.add('active');
+      };
+
+      soundBtns.forEach((btn) => btn.addEventListener('click', () => startAmbient(btn.getAttribute('data-sound'), btn)));
+      document.getElementById('sound-stop')?.addEventListener('click', stopSound);
+      volEl?.addEventListener('input', () => { if (masterGain) masterGain.gain.value = Number(volEl.value); });
+
+      const mp3Player = document.getElementById('local-mp3-player');
+      document.getElementById('local-mp3-input')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file || !mp3Player) return;
+        stopSound();
+        mp3Player.src = URL.createObjectURL(file);
+        mp3Player.style.display = 'block';
+        mp3Player.play().catch(() => {});
+      });
+
+      // Tự soi 3 câu
+      const checks = document.querySelectorAll('.boundary-check');
+      const resultEl = document.getElementById('check-result');
+      const updateCheck = () => {
+        const count = Array.from(checks).filter((c) => c.checked).length;
+        if (!resultEl) return;
+        if (count === 0) resultEl.textContent = 'Hãy đánh dấu những câu gần với cảm giác của bạn để xem gợi ý thực hành nhỏ hôm nay.';
+        else if (count === 1) resultEl.textContent = 'Gợi ý nhỏ: Bạn đang khá lắng nghe mình rồi. Tuần này chỉ cần thử thêm một khoảng đệm ngắn “để mình xem lại lịch nhé” trước khi vội gật đầu.';
+        else resultEl.textContent = 'Gợi ý nhỏ: Có vẻ bạn đang gánh khá nhiều cho người xung quanh. Hôm nay, hãy thử chọn đúng một việc nhỏ để nói “không” thật dịu dàng và dành 15 phút nghỉ cho riêng mình.';
+      };
+      checks.forEach((c) => c.addEventListener('change', updateCheck));
+
+      // Mẫu câu ranh giới
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.quote-stage');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          tabs.forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === target));
+          panels.forEach((p) => p.classList.toggle('hidden', p.getAttribute('data-panel') !== target));
+        });
+      });
+
+      // Tủ 3 bài chia sẻ
+      const articles = {
+        'ranh-gioi': {
+          cat: 'Bài chia sẻ mở đầu · Tuệ Ngọc',
+          title: 'Chữa lành các mối quan hệ bắt đầu từ đường ranh giới rõ ràng',
+          html: '<p>Nhiều khi một mối quan hệ trở nên nặng nề không phải vì hai người hết thương nhau, mà vì cả hai đã im lặng chịu đựng quá lâu. Chữa lành bắt đầu từ việc trung thực với giới hạn của chính mình.</p><blockquote>Khi bạn nói rõ giới hạn của mình một cách bình tĩnh, bạn đang trao cho người thương cơ hội để yêu thương và tôn trọng bạn đúng cách.</blockquote><h3>Ba bước nhỏ để bắt đầu</h3><p>• <strong>Chậm lại một nhịp</strong> trước khi vội gật đầu.<br/>• <strong>Rõ ràng nhưng ấm áp</strong> bằng ngôi “mình/con”.<br/>• <strong>Tôn trọng nhịp độ</strong> chữa lành của cả hai bên.</p>'
+        },
+        'gia-dinh': {
+          cat: 'Mối quan hệ gia đình · Tuệ Ngọc',
+          title: 'Giữ sự ấm áp với gia đình mà không đánh mất khoảng thở riêng',
+          html: '<p>Đằng sau nhiều lời góp ý của cha mẹ thường là sự lo âu và tình thương. Khi ta mở đầu bằng sự ghi nhận thiện ý, bầu không khí cuộc trò chuyện sẽ dịu xuống rất nhiều.</p><blockquote>Ta có thể trân trọng tình thương của gia đình mà vẫn giữ quyền lựa chọn nhịp sống phù hợp với mình.</blockquote><p>Hãy giữ giọng ấm thay vì đối đầu: “Con đã lắng nghe góp ý của cả nhà, chuyện này con xin phép tự cân nhắc thêm rồi chia sẻ khi sẵn sàng nhé.”</p>'
+        },
+        'noi-khong': {
+          cat: 'Chăm sóc bản thân · Tuệ Ngọc',
+          title: 'Học cách nói “không” dịu dàng mà bớt thấy áy náy',
+          html: '<p>Cảm giác hơi ngại khi lần đầu đặt ranh giới chỉ là phản ứng khi bạn bước ra khỏi thói quen cũ — không có nghĩa bạn đang làm sai hay ích kỷ.</p><blockquote>Một lời từ chối rõ ràng và tử tế luôn lành mạnh hơn một lời đồng ý miễn cưỡng đầy mệt mỏi.</blockquote><p>Công thức hai vế rất gọn: “Mình rất vui khi bạn nghĩ tới mình, nhưng tuần này lịch mình đã kín nên mình không tham gia được. Hẹn bạn dịp khác nhé.”</p>'
+        }
+      };
+
+      const modal = document.getElementById('article-modal');
+      const modalCat = document.getElementById('modal-cat');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+
+      document.querySelectorAll('.post-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const key = card.getAttribute('data-post');
+          const data = key ? articles[key] : null;
+          if (!data || !modal || !modalCat || !modalTitle || !modalBody) return;
+          modalCat.textContent = data.cat;
+          modalTitle.textContent = data.title;
+          modalBody.innerHTML = data.html;
+          modal.classList.add('open');
+        });
+      });
+
+      document.getElementById('close-article-btn')?.addEventListener('click', () => modal?.classList.remove('open'));
+      modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    </script>
+  </body>
+</html>
