@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Không gian cá nhân và cộng đồng học hỏi dành cho phụ nữ trên 18 tuổi của Tuệ Ngọc."
+      content="Không gian chia sẻ kiến thức ranh giới lành mạnh, cảm xúc và chữa lành các mối quan hệ dành cho phụ nữ trên 18 tuổi của Tuệ Ngọc."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,21 +14,22 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap"
       rel="stylesheet"
     />
-    <title>Tuệ Ngọc | Cộng Đồng Chữa Lành Cho Phụ Nữ 18+</title>
+    <title>Tuệ Ngọc | Ranh Giới Bình Yên &amp; Chữa Lành Mối Quan Hệ</title>
     <style>
       :root {
-        --cream: #faf7f2;
-        --cream-soft: #f3eee6;
+        --cream: #fffdf0;
+        --cream-soft: #f9f2df;
         --card: #ffffff;
-        --sage: #496555;
-        --sage-dark: #344b3e;
-        --sage-deep: #2f4438;
-        --sage-soft: #eaf1ec;
-        --earth: #b5694b;
-        --earth-dark: #8f4e35;
-        --ink: #1f2421;
-        --muted: #5c6560;
-        --border: #e7e0d5;
+        --sage: #b68346;
+        --sage-dark: #8c5f2c;
+        --sage-deep: #4a3b32;
+        --sage-soft: #fbf4e2;
+        --earth: #a86b38;
+        --earth-dark: #7a4b24;
+        --earth-soft: #fdf3df;
+        --ink: #4a3b32;
+        --muted: #75655b;
+        --border: #ece0c9;
         --danger: #9e3f35;
         --danger-bg: #fdf1ef;
         --font-serif: "Playfair Display", "Be Vietnam Pro", serif;
@@ -40,106 +41,154 @@
       body { margin: 0; min-height: 100vh; background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
       a { color: inherit; text-decoration: none; }
 
-      .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
-      .wrap-sm { max-width: 52rem; margin: 0 auto; padding: 0 1.5rem; }
+      .wrap { max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; }
+      .wrap-sm { max-width: 54rem; margin: 0 auto; padding: 0 1.5rem; }
+      section[id] { scroll-margin-top: 5.5rem; }
+      .hidden { display: none !important; }
 
-      header.site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgba(231, 224, 213, 0.78); background: rgba(250, 247, 242, 0.92); backdrop-filter: blur(12px); }
+      /* Header biên tập tối giản */
+      header.site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgba(236, 224, 201, 0.9); background: rgba(255, 253, 240, 0.94); backdrop-filter: blur(12px); }
       .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.9rem; padding-bottom: 0.9rem; }
-      .brand { display: flex; align-items: center; gap: 0.75rem; }
-      .brand-mark { width: 2.3rem; height: 2.3rem; border-radius: 999px; background: var(--sage-soft); border: 1px solid rgba(73, 101, 85, 0.16); display: flex; align-items: center; justify-content: center; }
-      .brand-name { font-family: var(--font-serif); font-size: 1.18rem; font-weight: 500; }
-      .header-right { display: flex; align-items: center; gap: 1.25rem; }
-      .nav { display: none; align-items: center; gap: 1.45rem; font-size: 0.86rem; color: var(--muted); }
+      .brand { display: flex; align-items: center; gap: 0.7rem; }
+      .brand-mark { width: 2.35rem; height: 2.35rem; border-radius: 999px; background: var(--sage-soft); border: 1px solid rgba(182, 131, 70, 0.28); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .brand-name { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
+      .brand-tag { display: none; font-size: 0.72rem; color: var(--muted); }
+      .header-right { display: flex; align-items: center; gap: 0.7rem; }
+      .nav { display: none; align-items: center; gap: 1.35rem; font-size: 0.85rem; color: var(--muted); }
+      .nav a { transition: color 0.18s; }
       .nav a:hover { color: var(--sage-dark); }
 
-      .auth-trigger { cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 999px; border: 1px solid rgba(73, 101, 85, 0.28); background: var(--card); color: var(--sage-dark); padding: 0.48rem 1rem; font-family: inherit; font-size: 0.82rem; font-weight: 500; transition: background 0.2s, border-color 0.2s; }
+      .mobile-menu-btn { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 2.35rem; height: 2.35rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--ink); font-size: 1.05rem; line-height: 1; }
+      .mobile-menu-btn:hover { background: var(--sage-soft); border-color: var(--sage); color: var(--sage-dark); }
+      .mobile-nav { display: none; border-top: 1px solid rgba(236, 224, 201, 0.9); background: rgba(255, 253, 240, 0.98); padding: 0.75rem 1.5rem 1.15rem; }
+      .mobile-nav.open { display: flex; flex-direction: column; gap: 0.35rem; }
+      .mobile-nav a { display: block; border-radius: 0.75rem; padding: 0.65rem 0.85rem; font-size: 0.92rem; color: var(--ink); }
+      .mobile-nav a:hover { background: var(--sage-soft); color: var(--sage-dark); }
+
+      .auth-trigger { cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 999px; border: 1px solid rgba(182, 131, 70, 0.38); background: var(--card); color: var(--sage-dark); padding: 0.48rem 1rem; font-family: inherit; font-size: 0.82rem; font-weight: 500; transition: background 0.2s, border-color 0.2s; }
       .auth-trigger:hover { background: var(--sage-soft); border-color: var(--sage); }
       .auth-trigger.logged-in { background: var(--sage); color: #fff; border-color: var(--sage); }
       .role-chip { display: inline-block; border-radius: 999px; padding: 0.12rem 0.52rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; background: rgba(255, 255, 255, 0.2); color: #fff; }
       .role-chip-soft { background: var(--sage-soft); color: var(--sage-dark); }
       .role-chip-admin { background: #f6e4dc; color: var(--earth-dark); }
 
-      .eyebrow { margin: 0; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
+      /* Typography & Buttons */
+      .eyebrow { margin: 0; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); }
       .eyebrow-earth { color: var(--earth); }
-
-      .hero { padding-top: 4rem; padding-bottom: 4.5rem; }
-      .hero-grid { display: grid; gap: 3rem; align-items: center; }
-      h1 { margin: 1.15rem 0 0; font-family: var(--font-serif); font-size: clamp(2.2rem, 4.6vw, 3.3rem); line-height: 1.18; font-weight: 500; letter-spacing: -0.015em; }
+      h1 { margin: 1.1rem 0 0; font-family: var(--font-serif); font-size: clamp(2.25rem, 4.8vw, 3.45rem); line-height: 1.15; font-weight: 500; letter-spacing: -0.015em; }
       h1 em { font-style: italic; font-weight: 400; color: var(--sage-dark); }
-      .lead { margin: 1.35rem 0 0; max-width: 32rem; font-size: 1.03rem; line-height: 1.82; font-weight: 300; color: var(--muted); }
-      .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.9rem; }
-      .btn-sage { cursor: pointer; border: none; border-radius: 999px; background: var(--sage); color: #fff; padding: 0.82rem 1.65rem; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
-      .btn-sage:hover { background: var(--sage-dark); }
-      .btn-light { cursor: pointer; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--ink); padding: 0.82rem 1.65rem; font-family: inherit; font-size: 0.88rem; font-weight: 500; }
-      .btn-sm { padding: 0.5rem 1.05rem; font-size: 0.8rem; }
-      .btn-danger { cursor: pointer; border: 1px solid rgba(158, 63, 53, 0.35); border-radius: 999px; background: var(--danger-bg); color: var(--danger); padding: 0.5rem 1.05rem; font-family: inherit; font-size: 0.8rem; font-weight: 500; }
-      .art-card { border-radius: 2.15rem; border: 1px solid var(--border); background: var(--card); padding: 0.75rem; }
+      h2 { margin: 0.55rem 0 0; font-family: var(--font-serif); font-size: clamp(1.65rem, 3vw, 2.2rem); line-height: 1.24; font-weight: 500; color: var(--ink); }
+      .lead { margin: 1.3rem 0 0; max-width: 34rem; font-size: 1.03rem; line-height: 1.82; font-weight: 300; color: var(--muted); }
+      .section-intro { margin: 0.85rem 0 0; max-width: 38rem; font-size: 0.94rem; line-height: 1.78; font-weight: 300; color: var(--muted); }
 
-      .listen-band { background: var(--sage-deep); color: #f5f2ec; padding: 4.25rem 0; }
+      .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+      .btn-sage { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 999px; background: var(--sage); color: #fff; padding: 0.84rem 1.65rem; font-family: inherit; font-size: 0.88rem; font-weight: 500; transition: background 0.18s; }
+      .btn-sage:hover { background: var(--sage-dark); }
+      .btn-light { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--ink); padding: 0.84rem 1.65rem; font-family: inherit; font-size: 0.88rem; font-weight: 500; transition: border-color 0.18s, background 0.18s; }
+      .btn-light:hover { border-color: var(--sage); background: var(--sage-soft); }
+      .btn-sm { padding: 0.48rem 1rem; font-size: 0.78rem; }
+      .btn-danger { cursor: pointer; border: 1px solid rgba(158, 63, 53, 0.35); border-radius: 999px; background: var(--danger-bg); color: var(--danger); padding: 0.5rem 1.05rem; font-family: inherit; font-size: 0.8rem; font-weight: 500; }
+
+      /* Hero kiểu tạp chí cá nhân */
+      .hero { padding-top: 3.75rem; padding-bottom: 4.25rem; }
+      .hero-grid { display: grid; gap: 2.75rem; align-items: center; }
+      .hero-quote-card { border-radius: 2rem; border: 1px solid var(--border); background: var(--card); padding: 1.75rem; box-shadow: 0 14px 36px rgba(42, 62, 51, 0.05); }
+      .hero-note-pill { display: inline-block; border-radius: 999px; background: var(--earth-soft); color: var(--earth-dark); font-size: 0.72rem; font-weight: 600; padding: 0.3rem 0.78rem; letter-spacing: 0.04em; }
+      .hero-quote-text { margin: 1rem 0 0; font-family: var(--font-serif); font-size: 1.32rem; line-height: 1.55; color: var(--ink); }
+      .hero-quote-sub { margin: 0.85rem 0 0; font-size: 0.86rem; line-height: 1.72; color: var(--muted); font-weight: 300; }
+      .hero-art-mini { margin-top: 1.35rem; border-radius: 1.35rem; overflow: hidden; border: 1px solid var(--border); }
+
+      /* Dải Ghi chú ngắn kiểu Nedra Nuggets */
+      .nuggets-band { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--cream-soft); padding: 3.5rem 0; }
+      .nuggets-grid { margin-top: 1.85rem; display: grid; gap: 1.25rem; }
+      .nugget-card { border-radius: 1.5rem; border: 1px solid var(--border); background: var(--card); padding: 1.65rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem; }
+      .nugget-quote { margin: 0; font-family: var(--font-serif); font-size: 1.18rem; line-height: 1.58; color: var(--ink); }
+      .nugget-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.9rem; border-top: 1px solid rgba(229, 221, 209, 0.7); font-size: 0.76rem; color: var(--muted); }
+      .copy-mini { cursor: pointer; border: 1px solid var(--border); background: var(--cream); color: var(--sage-dark); border-radius: 999px; padding: 0.32rem 0.75rem; font-family: inherit; font-size: 0.74rem; font-weight: 500; }
+      .copy-mini:hover { background: var(--sage-soft); border-color: var(--sage); }
+
+      /* 4 Vùng Ranh giới */
+      .section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+      .domains-grid { margin-top: 2.25rem; display: grid; gap: 1.25rem; }
+      .domain-card { border-radius: 1.65rem; border: 1px solid var(--border); background: var(--card); padding: 1.65rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+      .domain-num { font-family: var(--font-serif); font-style: italic; font-size: 0.9rem; color: var(--earth); }
+      .domain-card h3 { margin: 0.4rem 0 0; font-family: var(--font-serif); font-size: 1.22rem; font-weight: 500; color: var(--ink); }
+      .domain-sign { margin: 0.55rem 0 0; font-size: 0.87rem; line-height: 1.72; color: var(--muted); font-weight: 300; }
+      .domain-say { border-radius: 1rem; background: var(--sage-soft); padding: 0.9rem 1rem; font-size: 0.85rem; line-height: 1.65; color: var(--sage-dark); }
+      .domain-say strong { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.25rem; color: var(--sage); }
+
+      /* Tủ 6 bài viết có bộ lọc */
+      .filter-row { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .filter-pill { cursor: pointer; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--muted); padding: 0.48rem 1.05rem; font-family: inherit; font-size: 0.82rem; font-weight: 500; transition: all 0.18s; }
+      .filter-pill:hover { border-color: var(--sage); color: var(--sage-dark); }
+      .filter-pill.active { background: var(--sage); border-color: var(--sage); color: #fff; }
+      .posts-grid { margin-top: 1.85rem; display: grid; gap: 1.35rem; }
+      .post-card { cursor: pointer; text-align: left; border-radius: 1.65rem; border: 1px solid var(--border); background: var(--card); padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; font-family: inherit; transition: transform 0.18s, border-color 0.18s; }
+      .post-card:hover { transform: translateY(-2px); border-color: var(--sage); }
+      .post-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.74rem; }
+      .post-cat { font-weight: 600; color: var(--earth); }
+      .post-time { color: var(--muted); }
+      .post-card h3 { margin: 0.75rem 0 0; font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.38; font-weight: 500; color: var(--ink); }
+      .post-card p { margin: 0.7rem 0 0; font-size: 0.88rem; line-height: 1.74; font-weight: 300; color: var(--muted); }
+      .post-link { margin-top: 1.35rem; font-size: 0.8rem; font-weight: 500; color: var(--sage-dark); }
+
+      /* Thực hành tự soi & Câu nói dùng ngay */
+      .practice-band { border-top: 1px solid rgba(236, 224, 201, 0.9); border-bottom: 1px solid rgba(236, 224, 201, 0.9); background: rgba(249, 242, 223, 0.75); padding: 4.5rem 0; }
+      .two-col { display: grid; gap: 2rem; }
+      .panel-white { border-radius: 2rem; border: 1px solid var(--border); background: var(--card); padding: 2rem; }
+      .panel-sage { border-radius: 2rem; background: #f8efd8; border: 1px solid var(--border); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
+      .check-item { display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; border-radius: 1rem; border: 1px solid rgba(236, 224, 201, 0.95); background: rgba(255, 253, 240, 0.8); padding: 0.85rem 1rem; font-size: 0.88rem; line-height: 1.65; font-weight: 300; }
+      .check-item + .check-item { margin-top: 0.65rem; }
+      .check-item input { margin-top: 0.25rem; accent-color: var(--sage); width: 1rem; height: 1rem; flex-shrink: 0; }
+      .check-result { margin-top: 1.25rem; border-radius: 1rem; background: var(--sage-soft); padding: 1rem 1.15rem; font-size: 0.88rem; line-height: 1.7; color: var(--sage-dark); }
+
+      .tabs { margin-top: 1.35rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+      .tab-btn { cursor: pointer; border: none; border-radius: 999px; background: var(--card); color: var(--muted); padding: 0.48rem 1rem; font-family: inherit; font-size: 0.82rem; font-weight: 500; }
+      .tab-btn.active { background: var(--sage); color: #fff; }
+      .quote-stage { margin: 1.75rem 0 0; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.15rem, 2.2vw, 1.42rem); line-height: 1.68; color: var(--ink); }
+
+      /* Góc lắng nghe âm thanh & thở chậm */
+      .listen-band { background: var(--sage-deep); color: #fdf8eb; padding: 4.25rem 0; }
       .listen-grid { display: grid; gap: 2.5rem; align-items: center; }
       .breath-stage { position: relative; width: 9.5rem; height: 9.5rem; margin: 1.75rem auto 0; display: flex; align-items: center; justify-content: center; }
-      .breath-ring { width: 6.5rem; height: 6.5rem; border-radius: 999px; border: 1px solid rgba(184, 206, 191, 0.45); background: rgba(73, 101, 85, 0.55); transition: transform 4000ms ease-in-out; }
+      .breath-ring { width: 6.5rem; height: 6.5rem; border-radius: 999px; border: 1px solid rgba(235, 212, 168, 0.55); background: rgba(212, 163, 115, 0.35); transition: transform 4000ms ease-in-out; }
       .breath-cue { position: absolute; font-family: var(--font-serif); font-style: italic; font-size: 0.95rem; color: #fff; pointer-events: none; }
       .btn-ghost { margin-top: 1.5rem; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #fff; padding: 0.65rem 1.4rem; font-family: inherit; font-size: 0.86rem; font-weight: 500; }
       .sound-panel { border-radius: 1.75rem; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.08); padding: 1.75rem; }
       .sound-btns { margin-top: 1.15rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
       .sound-btn, .stop-btn { cursor: pointer; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.1); color: #fff; padding: 0.5rem 1rem; font-family: inherit; font-size: 0.8rem; font-weight: 500; }
       .sound-btn.active { background: #fff; color: var(--sage-deep); border-color: #fff; }
-      .stop-btn { border-color: rgba(229, 184, 163, 0.45); color: #f5ddd1; background: transparent; }
+      .stop-btn { border-color: rgba(235, 212, 168, 0.5); color: #f6e7cb; background: transparent; }
       .clip-links { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid rgba(255, 255, 255, 0.15); display: flex; flex-wrap: wrap; gap: 0.55rem; font-size: 0.78rem; }
       .clip-pill { border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff; padding: 0.45rem 0.9rem; }
-      .mp3-pill { cursor: pointer; border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.4); color: #f5ddd1; padding: 0.45rem 0.9rem; }
+      .mp3-pill { cursor: pointer; border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.4); color: #f6e7cb; padding: 0.45rem 0.9rem; }
 
-      .section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
-      h2 { margin: 0.6rem 0 0; font-family: var(--font-serif); font-size: clamp(1.65rem, 3vw, 2.05rem); line-height: 1.28; font-weight: 500; color: var(--ink); }
-      .pillars { margin-top: 2.75rem; padding-top: 2.25rem; border-top: 1px solid var(--border); display: grid; gap: 2.25rem; }
-      .pillar-num { font-family: var(--font-serif); font-style: italic; font-size: 0.9rem; color: var(--earth); }
-      .pillar h3 { margin: 0.65rem 0 0; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; }
-      .pillar p { margin: 0.6rem 0 0; font-size: 0.9rem; line-height: 1.78; font-weight: 300; color: var(--muted); }
-
-      .practice-band { border-top: 1px solid rgba(231, 224, 213, 0.8); border-bottom: 1px solid rgba(231, 224, 213, 0.8); background: rgba(243, 238, 230, 0.65); padding: 4.5rem 0; }
-      .two-col { display: grid; gap: 2rem; }
-      .panel-white { border-radius: 2rem; border: 1px solid var(--border); background: var(--card); padding: 2rem; }
-      .panel-sage { border-radius: 2rem; background: rgba(234, 241, 236, 0.82); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
-      .check-item { display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; border-radius: 1rem; border: 1px solid rgba(231, 224, 213, 0.85); background: rgba(250, 247, 242, 0.7); padding: 0.85rem 1rem; font-size: 0.88rem; line-height: 1.65; font-weight: 300; }
-      .check-item + .check-item { margin-top: 0.65rem; }
-      .check-item input { margin-top: 0.25rem; accent-color: var(--sage); width: 1rem; height: 1rem; flex-shrink: 0; }
-      .check-result { margin-top: 1.25rem; border-radius: 1rem; background: rgba(234, 241, 236, 0.75); padding: 1rem 1.15rem; font-size: 0.88rem; line-height: 1.7; color: var(--sage-dark); }
-
-      .tabs { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-      .tab-btn { cursor: pointer; border: none; border-radius: 999px; background: var(--card); color: var(--muted); padding: 0.5rem 1.15rem; font-family: inherit; font-size: 0.85rem; font-weight: 500; }
-      .tab-btn.active { background: var(--sage); color: #fff; }
-      .quote-stage { margin: 1.85rem 0 0; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.68; color: var(--ink); }
-      .quote-stage.hidden, .hidden { display: none !important; }
-
-      .posts-grid { margin-top: 2.5rem; display: grid; gap: 1.5rem; }
-      .post-card { cursor: pointer; text-align: left; border-radius: 1.75rem; border: 1px solid var(--border); background: var(--card); padding: 1.85rem; display: flex; flex-direction: column; justify-content: space-between; font-family: inherit; }
-      .post-cat { font-size: 0.75rem; font-weight: 500; color: var(--earth); }
-      .post-card h3 { margin: 0.75rem 0 0; font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.4; font-weight: 500; color: var(--ink); }
-      .post-card p { margin: 0.7rem 0 0; font-size: 0.88rem; line-height: 1.75; font-weight: 300; color: var(--muted); }
-      .post-link { margin-top: 1.5rem; font-size: 0.78rem; font-weight: 500; color: var(--sage-dark); }
-
+      /* Về Tuệ Ngọc & Lời mời đồng hành */
       .about-box { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; text-align: center; border-radius: 2rem; border: 1px solid var(--border); background: var(--card); padding: 2.25rem; }
-      .portrait-col { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; flex-shrink: 0; }
-      .avatar-wrap { width: 6rem; height: 6rem; border-radius: 999px; overflow: hidden; border: 2px solid rgba(73, 101, 85, 0.22); background: var(--sage-soft); display: flex; align-items: center; justify-content: center; }
-      .avatar-fallback { font-family: var(--font-serif); font-size: 1.55rem; color: var(--sage-dark); }
+      .avatar-wrap { width: 6.2rem; height: 6.2rem; border-radius: 999px; overflow: hidden; border: 2px solid rgba(182, 131, 70, 0.35); background: var(--sage-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .avatar-fallback { font-family: var(--font-serif); font-size: 1.65rem; color: var(--sage-dark); }
+      .community-note { margin-top: 1.5rem; border-radius: 1.5rem; border: 1px solid rgba(182, 131, 70, 0.28); background: var(--earth-soft); padding: 1.5rem 1.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 
-      footer.site-footer { margin-top: 4.5rem; border-top: 1px solid rgba(231, 224, 213, 0.85); background: rgba(243, 238, 230, 0.65); padding: 2.5rem 1.5rem; text-align: center; }
-      footer p.foot-note { max-width: 46rem; margin: 0.65rem auto 0; font-size: 0.78rem; line-height: 1.72; font-weight: 300; color: var(--muted); }
+      footer.site-footer { margin-top: 4rem; border-top: 1px solid rgba(236, 224, 201, 0.9); background: rgba(249, 242, 223, 0.78); padding: 2.5rem 1.5rem; text-align: center; }
+      footer p.foot-note { max-width: 48rem; margin: 0.65rem auto 0; font-size: 0.78rem; line-height: 1.74; font-weight: 300; color: var(--muted); }
 
       /* Modal chung & Modal Đăng nhập / Quản trị */
-      .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(31, 36, 33, 0.5); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1rem; }
+      .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(30, 35, 32, 0.52); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1rem; }
       .modal-backdrop.open { display: flex; }
-      .modal-box { width: 100%; max-width: 44rem; max-height: 88vh; overflow-y: auto; border-radius: 1.75rem; background: var(--cream); border: 1px solid var(--border); padding: 1.85rem; }
+      .modal-box { width: 100%; max-width: 46rem; max-height: 88vh; overflow-y: auto; border-radius: 1.75rem; background: var(--cream); border: 1px solid var(--border); padding: 1.85rem; }
       .modal-box-sm { max-width: 31rem; }
       .modal-box-lg { max-width: 56rem; }
       .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
       .close-btn { cursor: pointer; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--ink); padding: 0.4rem 0.95rem; font-family: inherit; font-size: 0.8rem; }
-      .modal-body { font-size: 0.98rem; line-height: 1.9; font-weight: 300; color: #2f3632; }
-      .modal-body h3 { margin: 1.4rem 0 0.45rem; font-family: var(--font-serif); font-size: 1.22rem; font-weight: 500; color: var(--ink); }
-      .modal-body blockquote { margin: 1.25rem 0; padding: 1rem 1.25rem; background: var(--sage-soft); border-left: 3px solid var(--sage); border-radius: 0 0.85rem 0.85rem 0; font-family: var(--font-serif); font-style: italic; color: var(--sage-dark); }
+      .modal-body { font-size: 0.98rem; line-height: 1.88; font-weight: 300; color: #2b322e; }
+      .modal-body h3 { margin: 1.45rem 0 0.45rem; font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500; color: var(--ink); }
+      .modal-body ul { margin: 0.5rem 0 1rem; padding-left: 1.25rem; }
+      .modal-body li { margin-bottom: 0.45rem; }
+      .modal-body blockquote { margin: 1.25rem 0; padding: 1rem 1.25rem; background: var(--sage-soft); border-left: 3px solid var(--sage); border-radius: 0 0.85rem 0.85rem 0; font-family: var(--font-serif); font-style: italic; color: var(--sage-dark); font-size: 1.05rem; }
+      .modal-reflect { margin-top: 1.4rem; border-radius: 1rem; background: var(--earth-soft); border-left: 3px solid var(--earth); padding: 1rem 1.2rem; font-size: 0.9rem; }
+      .modal-reflect strong { color: var(--earth-dark); display: block; margin-bottom: 0.35rem; font-weight: 600; }
 
-      /* Biểu mẫu xác thực */
+      /* Form Auth */
       .auth-tabs { display: flex; gap: 0.5rem; margin: 0.5rem 0 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.85rem; flex-wrap: wrap; }
       .form-group { margin-bottom: 0.9rem; }
       .form-group label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink); margin-bottom: 0.35rem; }
@@ -150,27 +199,50 @@
       .alert-error { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(158, 63, 53, 0.25); }
       .alert-ok { background: var(--sage-soft); color: var(--sage-dark); border: 1px solid rgba(73, 101, 85, 0.25); }
       .alert-info { background: #f7efe8; color: var(--earth-dark); border: 1px solid rgba(181, 105, 75, 0.25); }
-
       .profile-card { border-radius: 1.25rem; border: 1px solid var(--border); background: var(--card); padding: 1.25rem; margin-bottom: 1.25rem; }
       .profile-meta { display: grid; gap: 0.5rem; font-size: 0.86rem; color: var(--muted); margin-top: 0.75rem; }
       .profile-meta strong { color: var(--ink); font-weight: 500; }
-
       .admin-table-wrap { overflow-x: auto; border-radius: 1rem; border: 1px solid var(--border); background: var(--card); margin-top: 0.85rem; }
       .admin-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
       .admin-table th, .admin-table td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
       .admin-table th { background: var(--cream-soft); font-weight: 600; color: var(--ink); white-space: nowrap; }
       .admin-table tr:last-child td { border-bottom: none; }
 
+      .toast { position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 80; border-radius: 999px; background: var(--ink); color: #fff; padding: 0.65rem 1.2rem; font-size: 0.82rem; opacity: 0; pointer-events: none; transition: opacity 0.22s; }
+      .toast.show { opacity: 1; }
+
+      /* Phòng chia sẻ đồng đẳng ẩn danh */
+      .rooms-band { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--cream-soft); padding: 4.5rem 0; }
+      .safety-strip { margin-top: 1.4rem; border-radius: 1.25rem; border: 1px solid rgba(182, 131, 70, 0.28); background: var(--card); padding: 1.15rem 1.35rem; font-size: 0.85rem; line-height: 1.72; color: var(--muted); }
+      .safety-strip strong { color: var(--ink); font-weight: 600; }
+      .rooms-grid { margin-top: 1.85rem; display: grid; gap: 1.35rem; }
+      .room-card { border-radius: 1.65rem; border: 1px solid var(--border); background: var(--card); padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem; }
+      .room-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+      .room-pill { display: inline-block; border-radius: 999px; background: var(--sage-soft); color: var(--sage-dark); padding: 0.26rem 0.72rem; font-size: 0.72rem; font-weight: 600; }
+      .room-pill-muted { background: var(--cream-soft); color: var(--muted); font-weight: 500; }
+      .room-card h3 { margin: 0.65rem 0 0; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.35; font-weight: 500; color: var(--ink); }
+      .room-card p { margin: 0.55rem 0 0; font-size: 0.88rem; line-height: 1.72; color: var(--muted); font-weight: 300; }
+      .form-textarea { width: 100%; min-height: 4.5rem; resize: vertical; border-radius: 0.85rem; border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 0.68rem 0.9rem; font-family: inherit; font-size: 0.88rem; line-height: 1.6; }
+      .form-textarea:focus { outline: 2px solid rgba(182, 131, 70, 0.35); border-color: var(--sage); }
+      .consent-box { border-radius: 1rem; border: 1px solid var(--border); background: var(--sage-soft); padding: 0.95rem 1.05rem; display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1rem; }
+      .consent-row { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.82rem; line-height: 1.6; color: var(--ink); cursor: pointer; }
+      .consent-row input { margin-top: 0.22rem; accent-color: var(--sage); width: 1rem; height: 1rem; flex-shrink: 0; }
+      .reg-answers { font-size: 0.76rem; color: var(--muted); margin-top: 0.35rem; line-height: 1.55; }
+
       @media (min-width: 640px) {
         .form-grid-2 { grid-template-columns: 1fr 1fr; }
+        .domains-grid, .rooms-grid { grid-template-columns: repeat(2, 1fr); }
       }
       @media (min-width: 768px) {
+        .brand-tag { display: block; }
+        .header-right { gap: 1.2rem; }
         .nav { display: flex; }
-        .pillars, .posts-grid { grid-template-columns: repeat(3, 1fr); }
+        .mobile-menu-btn, .mobile-nav, .mobile-nav.open { display: none; }
+        .nuggets-grid, .posts-grid { grid-template-columns: repeat(3, 1fr); }
         .about-box { flex-direction: row; text-align: left; padding: 2.5rem 2.75rem; }
       }
       @media (min-width: 1024px) {
-        .hero { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+        .hero { padding-top: 5rem; padding-bottom: 5rem; }
         .hero-grid { grid-template-columns: 7fr 5fr; }
         .listen-grid { grid-template-columns: 5fr 7fr; }
         .two-col { grid-template-columns: 1fr 1fr; }
@@ -184,91 +256,257 @@
         <a href="#" class="brand">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="24" height="24" fill="none">
-              <circle cx="25" cy="34" r="11" fill="#DCE7DF" stroke="#496555" stroke-width="2.6" />
-              <circle cx="39" cy="34" r="11" fill="#F5E6DC" fill-opacity="0.85" stroke="#B5694B" stroke-width="2.6" />
+              <circle cx="25" cy="34" r="11" fill="#F8EBC9" stroke="#B68346" stroke-width="2.6" />
+              <circle cx="39" cy="34" r="11" fill="#FDF3DF" fill-opacity="0.9" stroke="#8C5F2C" stroke-width="2.6" />
             </svg>
           </span>
-          <span class="brand-name">Tuệ Ngọc</span>
+          <span>
+            <span class="brand-name" style="display:block;">Tuệ Ngọc</span>
+            <span class="brand-tag">Ranh giới bình yên · Phụ nữ 18+</span>
+          </span>
         </a>
         <div class="header-right">
           <nav class="nav" aria-label="Điều hướng chính">
-            <a href="#goc-lang-nghe">Góc lắng nghe</a>
-            <a href="#tinh-than">Lời kêu gọi</a>
-            <a href="#ranh-gioi">Ranh giới</a>
+            <a href="#ghi-chu-ngan">Ghi chú ngắn</a>
+            <a href="#bon-vung-ranh-gioi">4 vùng ranh giới</a>
             <a href="#tu-bai-viet">Tủ bài viết</a>
-            <a href="#ve-toi">Về tôi</a>
+            <a href="#phong-chia-se">Phòng chia sẻ</a>
+            <a href="#goc-lang-nghe">Thở chậm</a>
+            <a href="#ve-toi">Về Tuệ Ngọc</a>
           </nav>
           <button id="auth-open-btn" type="button" class="auth-trigger">Đăng nhập</button>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="mobile-menu-btn"
+            aria-label="Mở menu điều hướng"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >☰</button>
         </div>
       </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Điều hướng di động">
+        <a href="#ghi-chu-ngan">Ghi chú ngắn</a>
+        <a href="#bon-vung-ranh-gioi">4 vùng ranh giới</a>
+        <a href="#tu-bai-viet">Tủ bài viết</a>
+        <a href="#ranh-gioi">Thực hành ranh giới</a>
+        <a href="#phong-chia-se">Phòng chia sẻ ẩn danh</a>
+        <a href="#goc-lang-nghe">Góc lắng nghe &amp; thở chậm</a>
+        <a href="#ve-toi">Về Tuệ Ngọc</a>
+      </nav>
     </header>
 
     <main>
+      <!-- 1. MỞ ĐẦU BIÊN TẬP TĨNH LẶNG -->
       <section class="wrap hero">
         <div class="hero-grid">
           <div>
-            <p class="eyebrow">Cộng đồng dành cho phụ nữ trên 18 tuổi · Chữa lành lành mạnh</p>
-            <h1>Chữa lành các mối quan hệ, bắt đầu từ <em>ranh giới bình yên.</em></h1>
+            <p class="eyebrow">Cộng đồng học hỏi cho phụ nữ trên 18 tuổi · Giáo dục cảm xúc phổ thông</p>
+            <h1>Đặt ranh giới rõ ràng để giữ <em>sự bình yên trong các mối quan hệ.</em></h1>
             <p class="lead">
-              Góc nhỏ của <strong style="font-weight: 500; color: var(--ink);">Tuệ Ngọc</strong> dành cho những người phụ nữ trưởng thành — nơi ta chậm lại, lắng nghe cảm xúc và học cách giữ sự kết nối tử tế mà không đánh mất chính mình.
+              Góc nhỏ của <strong style="font-weight: 500; color: var(--ink);">Tuệ Ngọc</strong> — nơi những người phụ nữ trưởng thành nói thật về sự mệt mỏi, tập đặt ranh giới dịu dàng mà thẳng thắn, và nuôi dưỡng những kết nối không cần phải gồng gánh.
             </p>
             <div class="actions">
-              <a href="#goc-lang-nghe" class="btn-sage">Nghe âm thanh &amp; thở chậm</a>
-              <a href="#tu-bai-viet" class="btn-light">Đọc tủ bài chia sẻ</a>
+              <a href="#tu-bai-viet" class="btn-sage">Đọc 6 bài chia sẻ chọn lọc</a>
+              <a href="#ranh-gioi" class="btn-light">Xem câu mẫu dùng ngay</a>
             </div>
           </div>
 
-          <div class="art-card">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" style="display:block;width:100%;height:auto;border-radius:1.6rem;" fill="none" role="img" aria-label="Minh họa vòng tròn cộng đồng và đường ranh giới bình yên cho phụ nữ">
-              <defs>
-                <linearGradient id="bgSky" x1="0" y1="0" x2="960" y2="520" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#F6F1E9" />
-                  <stop offset="50%" stop-color="#EFF3ED" />
-                  <stop offset="100%" stop-color="#F4EAE0" />
-                </linearGradient>
-                <radialGradient id="warmCenter" cx="0.5" cy="0.48" r="0.42">
-                  <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.96" />
-                  <stop offset="100%" stop-color="#FFFDF9" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <rect width="960" height="520" rx="28" fill="url(#bgSky)" />
-              <ellipse cx="480" cy="255" rx="340" ry="215" fill="url(#warmCenter)" />
-              <circle cx="480" cy="260" r="185" stroke="#496555" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="7 8" />
-              <circle cx="315" cy="255" r="88" fill="#DCE7DF" fill-opacity="0.72" stroke="#496555" stroke-width="2" />
-              <circle cx="480" cy="175" r="82" fill="#F8ECE2" fill-opacity="0.82" stroke="#B5694B" stroke-width="2" />
-              <circle cx="645" cy="255" r="88" fill="#E6ECE3" fill-opacity="0.75" stroke="#5E7D6C" stroke-width="2" />
-              <path d="M480 350 V248" stroke="#496555" stroke-width="3" stroke-linecap="round" />
-              <path d="M480 288 C452 284, 434 265, 432 242 C458 242, 476 260, 480 288 Z" fill="#496555" fill-opacity="0.88" />
-              <path d="M480 272 C508 268, 526 249, 528 226 C502 226, 484 244, 480 272 Z" fill="#6A8B78" fill-opacity="0.82" />
-              <path d="M480 250 C464 230, 466 206, 480 190 C494 206, 496 230, 480 250 Z" fill="#B5694B" fill-opacity="0.85" />
-              <path d="M160 398 Q480 368 800 398" stroke="#C8B9A6" stroke-width="2.2" stroke-linecap="round" />
-            </svg>
+          <aside class="hero-quote-card" aria-label="Ghi chú nổi bật trong tuần">
+            <span class="hero-note-pill">Ghi chú nổi bật tuần này</span>
+            <p class="hero-quote-text">
+              “Ranh giới không phải là bức tường đẩy người thương ra xa — mà là hướng dẫn rõ ràng để hai người biết cách đối xử tử tế với nhau.”
+            </p>
+            <p class="hero-quote-sub">
+              Nếu bạn hay thấy kiệt sức sau khi chiều lòng mọi người, rất có thể bạn chưa ích kỷ — bạn chỉ đang thiếu một câu nói rõ giới hạn của chính mình.
+            </p>
+            <div class="hero-art-mini">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" style="display:block;width:100%;height:auto;" fill="none" role="img" aria-label="Minh họa vòng tròn kết nối và đường ranh giới lành mạnh">
+                <rect width="960" height="360" fill="#FFFDF0" />
+                <circle cx="330" cy="180" r="95" fill="#F8EBC9" fill-opacity="0.72" stroke="#B68346" stroke-width="2" />
+                <circle cx="480" cy="155" r="92" fill="#FDF2DC" fill-opacity="0.9" stroke="#D4A373" stroke-width="2" />
+                <circle cx="630" cy="180" r="95" fill="#F3E5CE" fill-opacity="0.75" stroke="#8C5F2C" stroke-width="2" />
+                <path d="M480 285 V182" stroke="#7A4B24" stroke-width="3" stroke-linecap="round" />
+                <path d="M480 228 C452 224, 436 206, 434 184 C458 184, 476 200, 480 228 Z" fill="#B68346" fill-opacity="0.88" />
+                <path d="M480 212 C508 208, 524 190, 526 168 C502 168, 484 184, 480 212 Z" fill="#D4A373" fill-opacity="0.9" />
+                <path d="M180 302 Q480 276 780 302" stroke="#DEC9A4" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. GHI CHÚ NGẮN CỦA TUỆ NGỌC (Phong cách ngắn gọn, trực diện, dễ chia sẻ) -->
+      <section id="ghi-chu-ngan" class="nuggets-band">
+        <div class="wrap">
+          <p class="eyebrow eyebrow-earth">Ghi chú ngắn của Tuệ Ngọc</p>
+          <h2>Ba điều thẳng thắn để nhớ mỗi ngày</h2>
+          <div class="nuggets-grid">
+            <article class="nugget-card">
+              <p class="nugget-quote">“Người khác không thể tự đoán ra ranh giới của bạn nếu bạn chỉ im lặng chịu đựng rồi mong họ tự hiểu.”</p>
+              <div class="nugget-foot">
+                <span>Giao tiếp rõ ràng</span>
+                <button type="button" class="copy-mini" data-copy="Người khác không thể tự đoán ra ranh giới của bạn nếu bạn chỉ im lặng chịu đựng rồi mong họ tự hiểu. — Tuệ Ngọc">Chép câu này</button>
+              </div>
+            </article>
+            <article class="nugget-card">
+              <p class="nugget-quote">“Cảm giác hơi áy náy khi lần đầu nói ‘không’ là dấu hiệu bạn đang đổi thói quen cũ, không phải dấu hiệu bạn đang làm sai.”</p>
+              <div class="nugget-foot">
+                <span>Vượt qua áy náy</span>
+                <button type="button" class="copy-mini" data-copy="Cảm giác hơi áy náy khi lần đầu nói ‘không’ là dấu hiệu bạn đang đổi thói quen cũ, không phải dấu hiệu bạn đang làm sai. — Tuệ Ngọc">Chép câu này</button>
+              </div>
+            </article>
+            <article class="nugget-card">
+              <p class="nugget-quote">“Bạn có thể thương gia đình hết lòng mà vẫn giữ quyền lựa chọn nhịp sống phù hợp với sức chịu đựng của mình.”</p>
+              <div class="nugget-foot">
+                <span>Gia đình &amp; khoảng thở</span>
+                <button type="button" class="copy-mini" data-copy="Bạn có thể thương gia đình hết lòng mà vẫn giữ quyền lựa chọn nhịp sống phù hợp với sức chịu đựng của mình. — Tuệ Ngọc">Chép câu này</button>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
+      <!-- 3. BỐN VÙNG RANH GIỚI CỐT LÕI -->
+      <section id="bon-vung-ranh-gioi" class="wrap section">
+        <p class="eyebrow">Bản đồ nhận diện nhanh</p>
+        <h2>Bốn vùng ranh giới phụ nữ trưởng thành dễ bỏ quên nhất</h2>
+        <p class="section-intro">
+          Thay vì chờ tới lúc quá tải mới bùng nổ, hãy quan sát sớm ở 4 vùng quen thuộc dưới đây và thử tập một câu nói rõ ràng, ngắn gọn.
+        </p>
+        <div class="domains-grid">
+          <div class="domain-card">
+            <div>
+              <span class="domain-num">01 · Ranh giới cảm xúc</span>
+              <h3>Ngừng gánh thay tâm trạng của cả phòng</h3>
+              <p class="domain-sign">Dấu hiệu: bạn dễ thấy có lỗi mỗi khi ai đó buồn hay cáu giận, dù chuyện đó không do bạn gây ra.</p>
+            </div>
+            <div class="domain-say">
+              <strong>Câu nói gọn có thể dùng</strong>
+              “Mình nghe thấy bạn đang rất mệt. Mình có thể ngồi nghe 15 phút, nhưng phần quyết định mình tin bạn sẽ tự chọn được hướng phù hợp.”
+            </div>
+          </div>
+
+          <div class="domain-card">
+            <div>
+              <span class="domain-num">02 · Ranh giới thời gian &amp; sức lực</span>
+              <h3>Dừng gật đầu theo phản xạ khi lịch đã kín</h3>
+              <p class="domain-sign">Dấu hiệu: bạn nhận thêm việc vì ngại từ chối, rồi tối về tự thức khuya làm trong sự ấm ức âm thầm.</p>
+            </div>
+            <div class="domain-say">
+              <strong>Câu nói gọn có thể dùng</strong>
+              “Tuần này lịch mình đã kín nên mình không nhận thêm phần này được. Nếu sang thứ Hai vẫn cần, mình trao đổi lại nhé.”
+            </div>
+          </div>
+
+          <div class="domain-card">
+            <div>
+              <span class="domain-num">03 · Ranh giới gia đình &amp; họ hàng</span>
+              <h3>Đón nhận tình thương nhưng giữ quyền tự quyết</h3>
+              <p class="domain-sign">Dấu hiệu: những câu hỏi dồn dập về chuyện riêng, hôn nhân, thu nhập khiến bạn né tránh cả những bữa cơm thân quen.</p>
+            </div>
+            <div class="domain-say">
+              <strong>Câu nói gọn có thể dùng</strong>
+              “Con cảm ơn cả nhà đã quan tâm. Chuyện này con đang tự sắp xếp theo nhịp riêng, khi nào có tin vui con sẽ chủ động chia sẻ nhé.”
+            </div>
+          </div>
+
+          <div class="domain-card">
+            <div>
+              <span class="domain-num">04 · Ranh giới không gian số</span>
+              <h3>Bạn có quyền không trả lời tin nhắn ngay lập tức</h3>
+              <p class="domain-sign">Dấu hiệu: thấy tin nhắn công việc lúc 10 giờ tối hay cuộc gọi bất chợt là tim đập nhanh vì sợ bị trách “lơ là”.</p>
+            </div>
+            <div class="domain-say">
+              <strong>Câu nói gọn có thể dùng</strong>
+              “Sau 20 giờ mình tắt thông báo để nghỉ cùng gia đình. Tin nhắn buổi tối mình sẽ xem và phản hồi đầu giờ sáng mai nhé.”
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TỦ 6 BÀI VIẾT CHỌN LỌC (Có bộ lọc chủ đề) -->
+      <section id="tu-bai-viet" class="wrap section" style="padding-top: 1rem;">
+        <p class="eyebrow eyebrow-earth">Tủ bài chia sẻ · Đọc chậm 3–4 phút</p>
+        <h2>Bài viết ngắn, thẳng ý và dùng được ngay</h2>
+        <p class="section-intro">
+          Mỗi bài gồm một góc nhìn rõ ràng, ba câu mẫu giao tiếp và hai câu hỏi tự quan sát nhẹ nhàng — không thuật ngữ nặng nề, không phán xét.
+        </p>
+
+        <div class="filter-row" role="tablist" aria-label="Lọc bài viết theo chủ đề">
+          <button type="button" class="filter-pill active" data-cat="all">Tất cả (6)</button>
+          <button type="button" class="filter-pill" data-cat="Ranh giới">Ranh giới</button>
+          <button type="button" class="filter-pill" data-cat="Gia đình">Gia đình</button>
+          <button type="button" class="filter-pill" data-cat="Giao tiếp">Giao tiếp</button>
+          <button type="button" class="filter-pill" data-cat="Tự chăm sóc">Tự chăm sóc</button>
+        </div>
+
+        <div id="posts-grid" class="posts-grid"></div>
+      </section>
+
+      <!-- 5. THỰC HÀNH: TỰ SOI 3 CÂU & 5 BỘ CÂU MẪU RANH GIỚI -->
+      <section id="ranh-gioi" class="practice-band">
+        <div class="wrap two-col">
+          <div class="panel-white">
+            <p class="eyebrow eyebrow-earth">Tự soi nhanh (không lưu dữ liệu)</p>
+            <h2 style="font-size: 1.55rem;">Đường ranh giới của bạn hôm nay thế nào?</h2>
+            <div style="margin-top: 1.25rem;">
+              <label class="check-item"><input type="checkbox" class="boundary-check" /><span>Gần đây bạn có hay gật đầu nhận lời dù trong lòng thấy quá sức không?</span></label>
+              <label class="check-item"><input type="checkbox" class="boundary-check" /><span>Sau khi giúp ai đó, bạn có đôi lúc thấy nặng lòng hoặc ấm ức âm thầm không?</span></label>
+              <label class="check-item"><input type="checkbox" class="boundary-check" /><span>Khi muốn từ chối một việc nhỏ, bạn có thường thấy áy náy kéo dài không?</span></label>
+            </div>
+            <div id="check-result" class="check-result">
+              Hãy đánh dấu những câu gần với cảm giác của bạn để xem gợi ý thực hành nhỏ hôm nay.
+            </div>
+          </div>
+
+          <div class="panel-sage">
+            <div>
+              <p class="eyebrow">Thư viện câu nói dùng ngay</p>
+              <h2 style="font-size: 1.55rem;">Một câu rõ ràng, ấm áp theo từng tình huống</h2>
+              <div class="tabs" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="gia-dinh">Gia đình</button>
+                <button type="button" class="tab-btn" data-tab="ban-be">Bạn bè</button>
+                <button type="button" class="tab-btn" data-tab="cong-viec">Công việc</button>
+                <button type="button" class="tab-btn" data-tab="doi-lua">Bạn đời</button>
+                <button type="button" class="tab-btn" data-tab="ho-hang">Họ hàng</button>
+              </div>
+              <p class="quote-stage" data-panel="gia-dinh">“Con cảm ơn cả nhà đã lo cho con. Quyết định này con xin phép tự cân nhắc theo nhịp của mình nhé.”</p>
+              <p class="quote-stage hidden" data-panel="ban-be">“Mình rất quý bạn, nhưng tối nay mình hơi cạn năng lượng. Cho mình nghỉ hôm nay, mai mình gọi lại nhé.”</p>
+              <p class="quote-stage hidden" data-panel="cong-viec">“Hiện mình đang tập trung hai đầu việc chính đến 17 giờ. Phần này mình xin phép xử lý vào sáng mai nhé.”</p>
+              <p class="quote-stage hidden" data-panel="doi-lua">“Em muốn tụi mình nói chuyện này thật bình tĩnh. Cho em nghỉ 20 phút cho dịu lại rồi mình quay lại trao đổi nhé.”</p>
+              <p class="quote-stage hidden" data-panel="ho-hang">“Dạ con cảm ơn cô chú hỏi thăm. Chuyện đó con xin giữ riêng cho mình trước, hôm nay mình nói chuyện khác cho vui nhé.”</p>
+            </div>
+            <p style="margin: 1.8rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(182, 131, 70, 0.22); font-size: 0.78rem; font-weight: 300; color: var(--sage-dark);">
+              Gợi ý mang tính tham khảo giao tiếp hằng ngày — hãy luôn ưu tiên sự an toàn thực tế của bạn trong từng hoàn cảnh cụ thể.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. GÓC LẮNG NGHE ÂM THANH & THỞ CHẬM -->
       <section id="goc-lang-nghe" class="listen-band">
         <div class="wrap listen-grid">
           <div style="text-align: center;">
-            <p class="eyebrow" style="color: #b8cebf;">Khoảng dừng 30 giây</p>
+            <p class="eyebrow" style="color: #ebd4a8;">Khoảng dừng 30 giây trước khi trả lời</p>
             <h2 style="color: #fff;">Cùng nhau thở chậm một nhịp</h2>
             <div class="breath-stage">
               <div id="breath-ring" class="breath-ring"></div>
               <span id="breath-cue" class="breath-cue">Sẵn sàng</span>
             </div>
             <button id="breath-btn" type="button" class="btn-ghost">Bắt đầu nhịp thở chậm</button>
-            <p style="margin: 0.7rem 0 0; font-size: 0.76rem; font-weight: 300; color: #c8d8ce;">
+            <p style="margin: 0.7rem 0 0; font-size: 0.76rem; font-weight: 300; color: #e8dcc8;">
               Hít vào 4 giây · Giữ 2 giây · Thở ra chậm 6 giây
             </p>
           </div>
 
           <div class="sound-panel">
-            <p class="eyebrow" style="color: #d7e6dc;">Góc lắng nghe &amp; âm thanh thư giãn</p>
+            <p class="eyebrow" style="color: #f3dfb8;">Góc lắng nghe &amp; âm thanh thư giãn</p>
             <h3 style="margin: 0.45rem 0 0; font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; color: #fff;">
               Bật âm thanh dịu nhẹ khi bạn cần nghỉ ngơi
             </h3>
-            <p style="margin: 0.45rem 0 0; font-size: 0.8rem; font-weight: 300; color: #c8d8ce;">
-              Âm thanh thiên nhiên tạo trực tiếp trên trình duyệt — nghe ngay không cần mạng hay tệp nặng:
+            <p style="margin: 0.45rem 0 0; font-size: 0.8rem; font-weight: 300; color: #e8dcc8;">
+              Âm thanh thiên nhiên tạo trực tiếp trên trình duyệt — nghe ngay không cần tệp nặng:
             </p>
 
             <div class="sound-btns">
@@ -303,86 +541,94 @@
         </div>
       </section>
 
-      <section id="tinh-than" class="wrap section">
-        <div style="max-width: 34rem;">
-          <p class="eyebrow eyebrow-earth">Lời kêu gọi chữa lành lành mạnh</p>
-          <h2>Ba tinh thần giản dị ta cùng nuôi dưỡng</h2>
-        </div>
-        <div class="pillars">
-          <div class="pillar"><span class="pillar-num">01</span><h3>Trung thực khi mệt</h3><p>Cho phép mình chậm lại một nhịp, thay vì cố mỉm cười để chiều lòng tất cả.</p></div>
-          <div class="pillar"><span class="pillar-num">02</span><h3>Tử tế có ranh giới</h3><p>Nói rõ giới hạn để sự quan tâm luôn xuất phát từ tự nguyện, không gồng gánh.</p></div>
-          <div class="pillar"><span class="pillar-num">03</span><h3>Học hỏi không phán xét</h3><p>Lắng nghe và tôn trọng nhịp độ chữa lành riêng của mỗi người phụ nữ.</p></div>
-        </div>
-      </section>
+      <!-- 7. PHÒNG CHIA SẺ ĐỒNG ĐẲNG ẨN DANH (TỐI ĐA 5 NGƯỜI/PHÒNG · TELEGRAM) -->
+      <section id="phong-chia-se" class="rooms-band">
+        <div class="wrap">
+          <p class="eyebrow eyebrow-earth">Không gian chia sẻ đồng đẳng ẩn danh · 18+</p>
+          <h2>Bốn phòng chia sẻ nhỏ qua Telegram (tối đa 5 người/phòng)</h2>
+          <p class="section-intro">
+            Mỗi tuần mở 1 buổi gặp gỡ nhẹ nhàng theo từng nhóm chủ đề (tắt camera, dùng biệt danh). Bạn chỉ cần đăng ký đúng phòng phù hợp — toàn bộ câu trả lời chỉ quản trị viên xem để sắp xếp nhóm, không hiển thị công khai.
+          </p>
 
-      <section id="ranh-gioi" class="practice-band">
-        <div class="wrap two-col">
-          <div class="panel-white">
-            <p class="eyebrow eyebrow-earth">Tự soi nhanh (không lưu dữ liệu)</p>
-            <h2 style="font-size: 1.55rem;">Đường ranh giới của bạn hôm nay thế nào?</h2>
-            <div style="margin-top: 1.25rem;">
-              <label class="check-item"><input type="checkbox" class="boundary-check" /><span>Gần đây bạn có hay gật đầu nhận lời dù trong lòng thấy quá sức không?</span></label>
-              <label class="check-item"><input type="checkbox" class="boundary-check" /><span>Sau khi giúp ai đó, bạn có đôi lúc thấy nặng lòng hoặc ấm ức âm thầm không?</span></label>
-              <label class="check-item"><input type="checkbox" class="boundary-check" /><span>Khi muốn từ chối một việc nhỏ, bạn có thường thấy áy náy kéo dài không?</span></label>
-            </div>
-            <div id="check-result" class="check-result">
-              Hãy đánh dấu những câu gần với cảm giác của bạn để xem gợi ý thực hành nhỏ hôm nay.
-            </div>
+          <div class="safety-strip">
+            <strong>Ranh giới an toàn trước khi đăng ký:</strong> Đây là không gian <strong>chia sẻ đồng đẳng miễn phí cho người từ 18 tuổi trở lên</strong> — <strong>không</strong> phải tham vấn/trị liệu tâm lý lâm sàng, không chẩn đoán y khoa hay tư vấn pháp lý. Hai phòng về trẻ trong phổ tự kỷ và trẻ vị thành niên dành riêng cho <strong>cha mẹ / người lớn chăm sóc (18+)</strong>. Bạn luôn có quyền im lặng hoặc rời phòng bất cứ lúc nào; với tình huống khẩn cấp hãy liên hệ <strong>113, 115</strong> hoặc Tổng đài Bảo vệ Trẻ em <strong>111</strong>.
           </div>
 
-          <div class="panel-sage">
-            <div>
-              <p class="eyebrow">Câu nói dùng ngay</p>
-              <h2 style="font-size: 1.55rem;">Một câu dịu dàng để giữ ranh giới</h2>
-              <div class="tabs" role="tablist">
-                <button type="button" class="tab-btn active" data-tab="gia-dinh">Gia đình</button>
-                <button type="button" class="tab-btn" data-tab="ban-be">Bạn bè</button>
-                <button type="button" class="tab-btn" data-tab="cong-viec">Công việc</button>
+          <div class="rooms-grid">
+            <article class="room-card">
+              <div>
+                <div class="room-badges">
+                  <span class="room-pill">Phòng 01 · Tối đa 5 người</span>
+                  <span class="room-pill room-pill-muted">1 buổi/tuần · Telegram ẩn danh</span>
+                </div>
+                <h3>Hôn nhân &amp; Gia đình</h3>
+                <p>Dành cho người trưởng thành muốn tháo gỡ sự mỏi mệt trong giao tiếp vợ chồng, áp lực hai bên gia đình và học cách giữ ranh giới ấm áp trong mái ấm.</p>
               </div>
-              <p class="quote-stage" data-panel="gia-dinh">“Con cảm ơn cả nhà đã lo cho con. Quyết định này con xin phép tự cân nhắc theo nhịp của mình nhé.”</p>
-              <p class="quote-stage hidden" data-panel="ban-be">“Mình rất quý bạn, nhưng tối nay mình hơi cạn năng lượng. Cho mình nghỉ hôm nay, mai mình gọi lại nhé.”</p>
-              <p class="quote-stage hidden" data-panel="cong-viec">“Hiện mình đang tập trung hai đầu việc chính đến 17 giờ. Phần này mình xin phép xử lý vào sáng mai nhé.”</p>
-            </div>
-            <p style="margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(73, 101, 85, 0.16); font-size: 0.78rem; font-weight: 300; color: var(--sage-dark);">
-              Gợi ý mang tính tham khảo giao tiếp hằng ngày — bạn hãy điều chỉnh theo đúng hoàn cảnh an toàn của mình.
-            </p>
+              <button type="button" class="btn-sage btn-sm open-room-btn" data-room="hon-nhan">Đăng ký phòng Hôn nhân &amp; Gia đình</button>
+            </article>
+
+            <article class="room-card">
+              <div>
+                <div class="room-badges">
+                  <span class="room-pill">Phòng 02 · Tối đa 5 người</span>
+                  <span class="room-pill room-pill-muted">1 buổi/tuần · Telegram ẩn danh</span>
+                </div>
+                <h3>Công việc &amp; Môi trường công sở độc hại</h3>
+                <p>Nơi dừng lại thở khi bạn đang kiệt sức vì áp lực công việc, thiếu ranh giới giờ nghỉ hoặc cách ứng xử gây tổn thương nơi làm việc.</p>
+              </div>
+              <button type="button" class="btn-sage btn-sm open-room-btn" data-room="cong-so">Đăng ký phòng Công sở</button>
+            </article>
+
+            <article class="room-card">
+              <div>
+                <div class="room-badges">
+                  <span class="room-pill">Phòng 03 · Phụ huynh 18+</span>
+                  <span class="room-pill room-pill-muted">Tối đa 5 người · Telegram ẩn danh</span>
+                </div>
+                <h3>Cha mẹ đồng hành cùng con trong phổ tự kỷ</h3>
+                <p>Không gian lắng nghe dành riêng cho cha mẹ và người chăm sóc — nơi chính bạn được nói về nỗi mệt mỏi, sự cô đơn và cách tự nâng đỡ bản thân.</p>
+              </div>
+              <button type="button" class="btn-sage btn-sm open-room-btn" data-room="tu-ky">Đăng ký phòng Phụ huynh có con tự kỷ</button>
+            </article>
+
+            <article class="room-card">
+              <div>
+                <div class="room-badges">
+                  <span class="room-pill">Phòng 04 · Phụ huynh 18+</span>
+                  <span class="room-pill room-pill-muted">Tối đa 5 người · Telegram ẩn danh</span>
+                </div>
+                <h3>Cha mẹ đồng hành cùng con tuổi vị thành niên</h3>
+                <p>Cùng nhau chia sẻ cách giữ kết nối bình tĩnh với con ở tuổi lớn (10–17 tuổi) trước khoảng cách thế hệ, áp lực học tập và cảm xúc thay đổi.</p>
+              </div>
+              <button type="button" class="btn-sage btn-sm open-room-btn" data-room="vi-thanh-nien">Đăng ký phòng Phụ huynh tuổi vị thành niên</button>
+            </article>
           </div>
         </div>
       </section>
 
-      <section id="tu-bai-viet" class="wrap section">
-        <p class="eyebrow eyebrow-earth">Tủ bài chia sẻ</p>
-        <h2>Đọc chậm 3 phút mỗi ngày</h2>
-        <div class="posts-grid">
-          <button type="button" class="post-card" data-post="ranh-gioi">
-            <div><span class="post-cat">Bài chia sẻ mở đầu</span><h3>Chữa lành các mối quan hệ bắt đầu từ đường ranh giới rõ ràng</h3><p>Nói ra giới hạn bằng sự dịu dàng không làm tình cảm xa cách — mà giúp hai người ở bên nhau nhẹ nhõm hơn.</p></div>
-            <span class="post-link">Đọc bài (3 phút) →</span>
-          </button>
-          <button type="button" class="post-card" data-post="gia-dinh">
-            <div><span class="post-cat">Mối quan hệ gia đình</span><h3>Giữ sự ấm áp với gia đình mà không đánh mất khoảng thở riêng</h3><p>Yêu thương cha mẹ và người thân không đòi hỏi bạn phải gồng mình giấu hết mệt mỏi hay làm theo mọi kỳ vọng.</p></div>
-            <span class="post-link">Đọc bài (3 phút) →</span>
-          </button>
-          <button type="button" class="post-card" data-post="noi-khong">
-            <div><span class="post-cat">Chăm sóc bản thân</span><h3>Học cách nói “không” dịu dàng mà bớt thấy áy náy</h3><p>Cảm giác hơi ngại khi từ chối chỉ là phản ứng khi bước ra khỏi thói quen cũ — không có nghĩa bạn đang ích kỷ.</p></div>
-            <span class="post-link">Đọc bài (3 phút) →</span>
-          </button>
-        </div>
-      </section>
-
-      <section id="ve-toi" class="wrap-sm" style="padding-bottom: 2rem;">
+      <!-- 8. VỀ TUỆ NGỌC & LỜI MỜI ĐỒNG HÀNH -->
+      <section id="ve-toi" class="wrap-sm section">
         <div class="about-box">
-          <div class="portrait-col">
-            <div class="avatar-wrap">
-              <span class="avatar-fallback">TN</span>
-            </div>
+          <div class="avatar-wrap">
+            <span class="avatar-fallback">TN</span>
           </div>
           <div>
             <p class="eyebrow eyebrow-earth">Người khởi xướng cộng đồng phụ nữ 18+</p>
-            <h2 style="font-size: 1.55rem; margin-top: 0.35rem;">Tuệ Ngọc</h2>
-            <p style="margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.78; font-weight: 300; color: var(--muted);">
-              Mình tạo không gian nhỏ này dành cho phụ nữ trên 18 tuổi cùng học hỏi về cảm xúc, đường ranh giới và sự kết nối lành mạnh — mong rằng mỗi người ghé qua đều mang về một chút nhẹ nhõm cho các mối quan hệ quanh mình.
+            <h2 style="font-size: 1.65rem; margin-top: 0.35rem;">Chào bạn, mình là Tuệ Ngọc</h2>
+            <p style="margin: 0.65rem 0 0; font-size: 0.92rem; line-height: 1.82; font-weight: 300; color: var(--muted);">
+              Mình xây dựng góc nhỏ này để chia sẻ bằng ngôn ngữ đời thường về cảm xúc, đường ranh giới và sự kết nối tử tế giữa những người trưởng thành. Không phán xét, không khuyên bạn phải “mạnh mẽ mọi lúc” — chỉ mong mỗi lần ghé qua, bạn mang về một câu nói dịu dàng hơn cho chính mình.
             </p>
           </div>
+        </div>
+
+        <div class="community-note">
+          <div style="max-width: 32rem;">
+            <p class="eyebrow eyebrow-earth">Cùng đồng hành miễn phí</p>
+            <p style="margin: 0.35rem 0 0; font-size: 0.9rem; line-height: 1.7; color: var(--ink);">
+              Bạn có thể đọc toàn bộ bài viết mà không cần tài khoản — hoặc đăng ký thành viên miễn phí để lưu danh tính cộng đồng khi trang mở thêm góc chia sẻ mới.
+            </p>
+          </div>
+          <button id="join-community-btn" type="button" class="btn-sage btn-sm">Tạo tài khoản / Đăng nhập</button>
         </div>
       </section>
     </main>
@@ -392,7 +638,7 @@
         Tuệ Ngọc — Cộng Đồng Chữa Lành Lành Mạnh Cho Phụ Nữ 18+
       </div>
       <p class="foot-note">
-        Không gian chia sẻ và học hỏi miễn phí dành cho phụ nữ trên 18 tuổi (chưa mở đăng ký nhóm thực địa). Khách đọc bài không cần đăng nhập; khi tự nguyện tạo tài khoản, thông tin cơ bản (tên, username, email, vai trò) được lưu bảo mật trong cơ sở dữ liệu SQLite (Cloudflare D1) chỉ để phục vụ đăng nhập và quản trị, mật khẩu được băm một chiều. Nội dung không thay thế trị liệu tâm lý, chẩn đoán y khoa hay tư vấn pháp lý. Khi cần hỗ trợ khẩn cấp tại Việt Nam, liên hệ 113, 115 hoặc 111.
+        Không gian giáo dục cảm xúc và chia sẻ đồng đẳng miễn phí dành cho người từ 18 tuổi trở lên (không bán hàng). Khách đọc bài không cần đăng nhập; khi tự nguyện tạo tài khoản hoặc gửi đơn đăng ký phòng chia sẻ ẩn danh, thông tin cơ bản (biệt danh, @username Telegram, câu trả lời tùy chọn hoặc tài khoản thành viên) được lưu bảo mật trong cơ sở dữ liệu SQLite (Cloudflare D1) chỉ để quản trị viên sắp xếp phòng và vận hành, mật khẩu được băm một chiều. Nội dung và các buổi chia sẻ không phải chẩn đoán, không thay thế trị liệu tâm lý hay tư vấn pháp lý. Khi cần hỗ trợ khẩn cấp tại Việt Nam, liên hệ 113, 115 hoặc Tổng đài Bảo vệ Trẻ em 111.
       </p>
     </footer>
 
@@ -401,14 +647,100 @@
       <div class="modal-box">
         <div class="modal-top">
           <span id="modal-cat" class="eyebrow eyebrow-earth">Bài chia sẻ</span>
-          <button id="close-article-btn" type="button" class="close-btn">Đóng ✕</button>
+          <div style="display:flex;gap:0.5rem;align-items:center;">
+            <button id="copy-article-btn" type="button" class="close-btn">Chép bản gọn</button>
+            <button id="close-article-btn" type="button" class="close-btn">Đóng ✕</button>
+          </div>
         </div>
         <h2 id="modal-title" style="margin-top: 0;"></h2>
         <div id="modal-body" class="modal-body" style="margin-top: 1.15rem;"></div>
       </div>
     </div>
 
-    <!-- Modal Đăng nhập / Đăng ký / Hồ sơ & Quản trị Admin -->
+    <!-- Modal Đăng ký 4 Phòng Chia Sẻ Đồng Đẳng Ẩn Danh (Lưu thẳng vào SQLite D1) -->
+    <div id="room-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="room-modal-title">
+      <div class="modal-box">
+        <div class="modal-top">
+          <span class="eyebrow eyebrow-earth">Đăng ký phòng chia sẻ ẩn danh · Tối đa 5 người/phòng</span>
+          <button id="close-room-btn" type="button" class="close-btn">Đóng ✕</button>
+        </div>
+        <h2 id="room-modal-title" style="margin-top: 0; font-size: 1.55rem;">Đăng ký tham gia phòng chia sẻ</h2>
+        <p id="room-modal-sub" style="margin: 0.45rem 0 1rem; font-size: 0.86rem; line-height: 1.7; color: var(--muted); font-weight: 300;">
+          Thông tin của bạn chỉ hiển thị riêng cho quản trị viên để sắp xếp phòng Telegram kín (không công khai). Mọi câu hỏi mở đều tùy chọn — bạn có thể bỏ qua nếu chưa sẵn sàng chia sẻ.
+        </p>
+
+        <div id="room-alert" class="alert-box hidden"></div>
+
+        <form id="room-reg-form">
+          <div class="form-group">
+            <label for="rr-room">Chọn phòng chia sẻ *</label>
+            <select id="rr-room" class="form-select" required>
+              <option value="hon-nhan">Phòng 01: Hôn nhân &amp; Gia đình</option>
+              <option value="cong-so">Phòng 02: Công việc &amp; Môi trường công sở độc hại</option>
+              <option value="tu-ky">Phòng 03: Cha mẹ đồng hành cùng con trong phổ tự kỷ (18+)</option>
+              <option value="vi-thanh-nien">Phòng 04: Cha mẹ đồng hành cùng con tuổi vị thành niên (18+)</option>
+            </select>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="rr-nickname">Biệt danh muốn được gọi trong phòng *</label>
+              <input id="rr-nickname" class="form-input" type="text" required placeholder="vd: Mây Trắng, Lá Nhỏ (không cần tên thật)" />
+            </div>
+            <div class="form-group">
+              <label for="rr-telegram">Tài khoản Telegram (@username) *</label>
+              <input id="rr-telegram" class="form-input" type="text" required placeholder="vd: @maytrang_88 (nên ẩn SĐT trên Telegram)" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="rr-style">Cách bạn thấy thoải mái nhất khi tham gia</label>
+              <select id="rr-style" class="form-select">
+                <option value="Chỉ ngồi nghe trước">Chỉ ngồi nghe trước (có quyền không nói)</option>
+                <option value="Chia sẻ bằng tin nhắn / giọng nói tắt camera">Chia sẻ bằng tin nhắn / giọng nói (tắt camera)</option>
+                <option value="Nghe thêm góc nhìn và câu mẫu giao tiếp">Muốn nghe thêm góc nhìn &amp; câu mẫu thực tế</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="rr-time">Khung giờ thuận tiện trong tuần (tùy chọn)</label>
+              <input id="rr-time" class="form-input" type="text" placeholder="vd: Tối thứ 5 hoặc sáng Chủ nhật" />
+            </div>
+          </div>
+
+          <div id="room-specific-questions"></div>
+
+          <div class="form-group">
+            <label for="rr-expectation">Điều bạn mong nhận được nhất từ buổi chia sẻ này là gì? (tùy chọn)</label>
+            <textarea id="rr-expectation" class="form-textarea" placeholder="Có thể bỏ qua nếu chưa muốn viết..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="rr-grounding">Cách giúp bạn tự dịu lại nhanh nếu cảm xúc dâng cao trong lúc nghe (tùy chọn)</label>
+            <input id="rr-grounding" class="form-input" type="text" placeholder="vd: Uống nước ấm, tắt tiếng 5 phút, thở chậm..." />
+          </div>
+
+          <div class="consent-box">
+            <label class="consent-row">
+              <input id="rr-c18" type="checkbox" required />
+              <span>Tôi xác nhận mình từ <strong>18 tuổi trở lên</strong> (với phòng con tự kỷ và vị thành niên, tôi tham gia với tư cách cha mẹ/người lớn chăm sóc, không đưa trẻ dưới 18 tuổi vào nhóm ẩn danh).</span>
+            </label>
+            <label class="consent-row">
+              <input id="rr-csafe" type="checkbox" required />
+              <span>Tôi hiểu đây là không gian <strong>chia sẻ đồng đẳng miễn phí</strong>, không thay thế trị liệu tâm lý, chẩn đoán y khoa hay tư vấn pháp lý; khi có tình huống khẩn cấp tôi biết liên hệ <strong>113, 115 hoặc 111</strong>.</span>
+            </label>
+            <label class="consent-row">
+              <input id="rr-cpriv" type="checkbox" required />
+              <span>Tôi cam kết tôn trọng ẩn danh, không chụp màn hình/ghi âm, không mang chuyện thành viên khác ra ngoài, hiểu giới hạn bảo mật thực tế trên Telegram và biết mình luôn có <strong>quyền im lặng hoặc rời phòng bất cứ lúc nào</strong>.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-sage" style="width: 100%;">Gửi đăng ký ẩn danh</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Đăng nhập / Đăng ký / Hồ sơ & Quản trị Admin (SQLite D1) -->
     <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
       <div id="auth-modal-box" class="modal-box modal-box-sm">
         <div class="modal-top">
@@ -419,7 +751,6 @@
 
         <div id="auth-alert" class="alert-box hidden"></div>
 
-        <!-- Khu vực chưa đăng nhập -->
         <div id="auth-guest-view">
           <div class="auth-tabs">
             <button type="button" class="tab-btn active" data-auth-tab="login">Đăng nhập</button>
@@ -427,7 +758,6 @@
             <button type="button" id="setup-admin-tab-btn" class="tab-btn hidden" data-auth-tab="setup-admin">Kích hoạt Admin</button>
           </div>
 
-          <!-- Form Đăng nhập -->
           <form id="login-form">
             <div class="form-group">
               <label for="login-identifier">Tên đăng nhập (username) hoặc Email</label>
@@ -440,7 +770,6 @@
             <button type="submit" class="btn-sage" style="width: 100%; margin-top: 0.35rem;">Đăng nhập</button>
           </form>
 
-          <!-- Form Đăng ký -->
           <form id="register-form" class="hidden">
             <div class="form-group">
               <label for="reg-fullname">Họ và tên *</label>
@@ -469,7 +798,6 @@
             <button type="submit" class="btn-sage" style="width: 100%; margin-top: 0.35rem;">Tạo tài khoản</button>
           </form>
 
-          <!-- Form Kích hoạt tài khoản Admin mặc định lần đầu -->
           <form id="setup-admin-form" class="hidden">
             <div class="alert-box alert-info">
               Hệ thống chưa có tài khoản quản trị trong SQLite. Đặt mật khẩu bên dưới để kích hoạt <strong>tài khoản Admin mặc định</strong> duy nhất lần đầu.
@@ -496,7 +824,6 @@
           </form>
         </div>
 
-        <!-- Khu vực đã đăng nhập -->
         <div id="auth-user-view" class="hidden">
           <div class="profile-card">
             <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
@@ -526,7 +853,6 @@
             </form>
           </details>
 
-          <!-- Khu vực riêng cho Admin -->
           <div id="admin-panel" class="hidden">
             <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1.25rem;">
               <div>
@@ -591,13 +917,274 @@
                 <button type="submit" class="btn-sage btn-sm">Tạo tài khoản</button>
               </form>
             </details>
+
+            <!-- Quản lý đơn đăng ký 4 phòng chia sẻ ẩn danh -->
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1.65rem; padding-top: 1.25rem; border-top: 1px solid var(--border);">
+              <div>
+                <p class="eyebrow eyebrow-earth">Đồng bộ từ Biểu mẫu 4 phòng (SQLite)</p>
+                <h3 style="margin: 0.25rem 0 0; font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500;">Danh sách đăng ký phòng chia sẻ ẩn danh</h3>
+              </div>
+              <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+                <select id="admin-room-filter" class="form-select" style="width:auto;padding:0.4rem 0.75rem;font-size:0.78rem;">
+                  <option value="">Tất cả 4 phòng</option>
+                  <option value="hon-nhan">Phòng 01: Hôn nhân &amp; Gia đình</option>
+                  <option value="cong-so">Phòng 02: Công sở độc hại</option>
+                  <option value="tu-ky">Phòng 03: Con tự kỷ (18+)</option>
+                  <option value="vi-thanh-nien">Phòng 04: Vị thành niên (18+)</option>
+                </select>
+                <button id="refresh-regs-btn" type="button" class="btn-light btn-sm">Tải lại đơn</button>
+              </div>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Phòng &amp; Lịch</th>
+                    <th>Biệt danh &amp; Telegram</th>
+                    <th>Nội dung chia sẻ (tùy chọn)</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-regs-tbody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
     <script>
-      // ====== 1. THỞ CHẬM 4-2-6 ======
+      // ====== 0. MENU DI ĐỘNG & TOAST ======
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      const showToast = (msg) => {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+      };
+
+      const copyText = async (text, okMsg = 'Đã sao chép vào bộ nhớ tạm!') => {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(okMsg);
+        } catch {
+          showToast('Bạn có thể chọn chữ trực tiếp để sao chép.');
+        }
+      };
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy') || ''));
+      });
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      const closeMobileNav = () => {
+        mobileNav?.classList.remove('open');
+        if (mobileMenuBtn) {
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileMenuBtn.textContent = '☰';
+        }
+      };
+      mobileMenuBtn?.addEventListener('click', () => {
+        const isOpen = mobileNav?.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        mobileMenuBtn.textContent = isOpen ? '✕' : '☰';
+      });
+      mobileNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMobileNav));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMobileNav();
+          document.getElementById('article-modal')?.classList.remove('open');
+          document.getElementById('auth-modal')?.classList.remove('open');
+        }
+      });
+
+      // ====== 1. TỦ 6 BÀI VIẾT CHỌN LỌC (PHONG CÁCH BIÊN TẬP RÕ Ý) ======
+      const ARTICLES = [
+        {
+          id: 'cua-co-khoa',
+          cat: 'Ranh giới',
+          time: '3 phút đọc',
+          title: 'Đặt ranh giới không phải là dựng tường — mà là mở một cánh cửa có khóa',
+          excerpt: 'Nhiều phụ nữ sợ rằng nói ra giới hạn sẽ làm mình trở nên lạnh lùng. Thật ra, ranh giới rõ ràng là cách duy nhất để ta ở lại với mối quan hệ mà không kiệt sức.',
+          share: 'Đặt ranh giới không phải là dựng tường để đẩy người khác ra xa — mà là mở một cánh cửa có khóa, để sự kết nối diễn ra trong tôn trọng và vừa sức.\n\n(Ghi chép cộng đồng Tuệ Ngọc — giáo dục cảm xúc phổ thông.)',
+          body: `
+            <p>Rất nhiều người trong chúng ta lớn lên với niềm tin âm thầm rằng: <em>thương ai thì phải sẵn sàng vì họ bất cứ lúc nào</em>. Nhưng khi không có điểm dừng, sự tử tế rất dễ trượt dần thành mệt mỏi, rồi thành ấm ức im lặng.</p>
+            <blockquote>Ranh giới lành mạnh không nhằm trừng phạt hay kiểm soát ai. Nó chỉ nói rõ: mình có thể đi cùng bạn tới đâu mà vẫn giữ được sự bình yên bên trong.</blockquote>
+            <h3>Ba dấu hiệu ranh giới đang quá mỏng</h3>
+            <ul>
+              <li>Bạn thường xuyên đồng ý trước, rồi hối hận và kiệt sức sau.</li>
+              <li>Bạn ngại nêu nhu cầu thật vì sợ làm người đối diện phật lòng.</li>
+              <li>Bạn bắt đầu muốn trốn tránh cả những người mình thực sự quý mến.</li>
+            </ul>
+            <h3>Ba câu mở đầu ngắn và dịu dàng</h3>
+            <ul>
+              <li>“Mình rất muốn hỗ trợ, nhưng sức mình tuần này chỉ nhận được phần A thôi.”</li>
+              <li>“Cho mình xin thêm một ngày để suy nghĩ kỹ trước khi trả lời nhé.”</li>
+              <li>“Mình quý mối quan hệ này nên muốn nói thẳng để cả hai cùng thoải mái.”</li>
+            </ul>
+            <div class="modal-reflect"><strong>Hai câu hỏi tự chiêm nghiệm</strong>1. Trong tuần qua, khoảnh khắc nào mình đã gật đầu dù cơ thể thấy nặng trĩu?<br/>2. Có một giới hạn rất nhỏ nào mình có thể nói rõ sớm hơn ở lần tới không?</div>
+          `
+        },
+        {
+          id: 'im-lang-chiu-dung',
+          cat: 'Giao tiếp',
+          time: '3 phút đọc',
+          title: 'Người thương không thể tự đoán ra giới hạn của bạn nếu bạn chỉ im lặng chịu đựng',
+          excerpt: 'Chờ ai đó “tự hiểu” thường dẫn đến thất vọng lặp lại. Nói thẳng một câu bình tĩnh ngay từ đầu nhẹ hơn rất nhiều so với việc dồn nén cả tháng trời.',
+          share: 'Đừng chờ người khác tự đọc suy nghĩ của mình. Một câu nói rõ nhu cầu lúc còn bình tĩnh luôn dễ nghe hơn trăm lời trách móc lúc đã quá sức.\n\n(Ghi chép cộng đồng Tuệ Ngọc)',
+          body: `
+            <p>Khi một việc khiến mình không thoải mái, phản xạ quen thuộc của nhiều phụ nữ là cười cho qua, rồi thầm mong lần sau người kia sẽ tự tinh ý nhận ra. Nhưng mỗi người có một ngưỡng chịu đựng khác nhau — điều làm bạn mệt có khi đối phương hoàn toàn không hay biết.</p>
+            <blockquote>Sự rõ ràng là một dạng tử tế. Khi bạn nói thẳng giới hạn lúc lòng còn êm, người đối diện có cơ hội điều chỉnh thay vì vô tình làm bạn tổn thương lặp lại.</blockquote>
+            <h3>Công thức 2 vế để nói thẳng mà không gay gắt</h3>
+            <ul>
+              <li><strong>Vế 1 — Ghi nhận thiện ý hoặc cảm xúc thật:</strong> “Mình biết bạn có ý tốt khi góp ý...”</li>
+              <li><strong>Vế 2 — Nêu rõ điều bạn cần:</strong> “...nhưng lúc này mình chỉ cần được lắng nghe trước, chưa cần lời khuyên ngay nhé.”</li>
+            </ul>
+            <div class="modal-reflect"><strong>Hai câu hỏi tự chiêm nghiệm</strong>1. Mình đang âm thầm mong ai đó “tự hiểu” điều gì mà mình chưa từng nói thành lời?<br/>2. Nếu diễn đạt điều đó bằng một câu ngắn dưới 20 chữ, mình sẽ nói ra sao?</div>
+          `
+        },
+        {
+          id: 'am-ap-gia-dinh',
+          cat: 'Gia đình',
+          time: '4 phút đọc',
+          title: 'Giữ sự ấm áp với cha mẹ và họ hàng mà không đánh mất nhịp sống của mình',
+          excerpt: 'Trong văn hóa Á Đông, lời góp ý của người lớn thường đi kèm sự lo lắng. Ta hoàn toàn có thể lễ phép lắng nghe mà vẫn giữ quyền lựa chọn cuộc đời mình.',
+          share: 'Hiếu thảo không đồng nghĩa với việc giấu hết mệt mỏi hay sống thay kỳ vọng của cả gia đình. Ta có thể giữ giọng ấm mà vẫn rõ ranh giới.\n\n(Ghi chép cộng đồng Tuệ Ngọc)',
+          body: `
+            <p>Nhiều cuộc trò chuyện với cha mẹ hoặc họ hàng trở nên căng thẳng không phải vì thiếu thương yêu, mà vì khoảng cách thế hệ khiến hai bên có hai định nghĩa rất khác nhau về “ổn định” và “hạnh phúc”.</p>
+            <blockquote>Bạn không cần thắng một cuộc tranh luận với cha mẹ để có quyền sống theo nhịp phù hợp với mình.</blockquote>
+            <h3>Ba cách giữ hòa khí mà không tự thu nhỏ bản thân</h3>
+            <ul>
+              <li><strong>Ngừng giải trình quá dài:</strong> càng giải thích chi tiết khi người lớn đang lo, cuộc nói chuyện càng dễ kéo dài thành tranh cãi.</li>
+              <li><strong>Ghi nhận nỗi lo trước, giữ quyết định sau:</strong> “Con biết ba mẹ thương nên mới lo. Con đã cân nhắc kỹ và sẽ tự chịu trách nhiệm với bước đi này.”</li>
+              <li><strong>Chủ động đổi chủ đề nhẹ nhàng</strong> khi câu hỏi đi quá sâu vào chuyện riêng tư bạn chưa muốn chia sẻ.</li>
+            </ul>
+            <div class="modal-reflect"><strong>Hai câu hỏi tự chiêm nghiệm</strong>1. Chủ đề nào trong gia đình thường làm mình căng nhất mỗi dịp gặp mặt?<br/>2. Mình có thể chuẩn bị sẵn một câu trả lời ngắn, lễ phép nào trước khi về thăm nhà?</div>
+          `
+        },
+        {
+          id: 'noi-khong-bot-ay-nay',
+          cat: 'Ranh giới',
+          time: '3 phút đọc',
+          title: 'Nói “không” một cách rõ ràng: vượt qua cảm giác áy náy khi thôi chiều lòng tất cả',
+          excerpt: 'Cảm giác hơi bứt rứt sau khi từ chối không có nghĩa bạn là người xấu — đó chỉ là cảm giác lạ lẫm khi bạn lần đầu tiên chọn bảo vệ sức mình.',
+          share: 'Một lời từ chối rõ ràng và tử tế luôn lành mạnh hơn một lời đồng ý miễn cưỡng đầy mệt mỏi.\n\n(Ghi chép cộng đồng Tuệ Ngọc)',
+          body: `
+            <p>Nếu nhiều năm liền bạn luôn là “người dễ nhờ vả nhất”, thì lần đầu bạn từ chối, chính bạn cũng sẽ thấy chột dạ. Đừng vội rút lại lời từ chối chỉ để xua đi cảm giác khó chịu kéo dài vài phút đó.</p>
+            <blockquote>Một lời từ chối rõ ràng và tử tế luôn lành mạnh hơn một lời đồng ý miễn cưỡng rồi âm thầm mệt mỏi.</blockquote>
+            <h3>Ba mẫu từ chối ngắn, không cần bịa lý do</h3>
+            <ul>
+              <li>“Cảm ơn bạn đã nghĩ tới mình, nhưng đợt này mình không tham gia được. Hẹn dịp khác nhé.”</li>
+              <li>“Mình không có đủ thời gian để làm phần này chỉn chu, nên mình xin phép từ chối sớm để bạn kịp nhờ người khác.”</li>
+              <li>“Hôm nay mình cần nghỉ ngơi nên không ra ngoài được. Chúc mọi người buổi tối vui nhé.”</li>
+            </ul>
+            <div class="modal-reflect"><strong>Hai câu hỏi tự chiêm nghiệm</strong>1. Khi nói “không”, nỗi sợ lớn nhất của mình là bị nghĩ là người như thế nào?<br/>2. Người thực sự tôn trọng mình có vì một lời từ chối lễ phép mà quay lưng không?</div>
+          `
+        },
+        {
+          id: 'dong-cam-va-ganh-thay',
+          cat: 'Tự chăm sóc',
+          time: '4 phút đọc',
+          title: 'Phân biệt giữa đồng cảm lành mạnh và gánh thay cảm xúc của người khác',
+          excerpt: 'Bạn có thể ngồi cạnh một người đang buồn mà không cần tự mình chìm xuống theo, và không cần phải giải quyết hết mọi vấn đề thay họ.',
+          share: 'Đồng cảm là ngồi bên cạnh người đang buồn với sự hiện diện ấm áp — không phải tự gánh hết nỗi lo và đánh mất sự vững vàng của mình.\n\n(Ghi chép cộng đồng Tuệ Ngọc)',
+          body: `
+            <p>Phụ nữ thường được khen khi biết quan tâm và chăm lo cho mọi người xung quanh. Nhưng nếu bạn luôn thấy mình phải “sửa chữa” tâm trạng cho bạn bè, đồng nghiệp hay người thân thì năng lượng của bạn sẽ cạn rất nhanh.</p>
+            <blockquote>Bạn có thể là điểm tựa ấm áp cho người thương mà vẫn để họ giữ phần trách nhiệm với cảm xúc và lựa chọn của chính họ.</blockquote>
+            <h3>Sự khác nhau rất rõ khi quan sát kỹ</h3>
+            <ul>
+              <li><strong>Đồng cảm lành mạnh:</strong> lắng nghe chân thành, công nhận cảm giác của họ, và biết dừng lại khi bản thân bắt đầu quá tải.</li>
+              <li><strong>Gánh thay cảm xúc:</strong> mất ngủ vì chuyện của người khác, tự thấy có lỗi nếu không giúp họ vui lên ngay được.</li>
+            </ul>
+            <div class="modal-reflect"><strong>Hai câu hỏi tự chiêm nghiệm</strong>1. Hiện tại mình có đang mang trong đầu nỗi lo nào thực ra thuộc về trách nhiệm của người khác không?<br/>2. Mình cần làm gì tối nay để trả lại sự nhẹ nhõm cho cơ thể mình?</div>
+          `
+        },
+        {
+          id: 'ranh-gioi-khong-gian-so',
+          cat: 'Tự chăm sóc',
+          time: '3 phút đọc',
+          title: 'Ranh giới trong không gian số: bạn có quyền không trả lời tin nhắn ngay lập tức',
+          excerpt: 'Điện thoại ở trong túi bạn để phục vụ cuộc sống của bạn — không phải để bạn ở trạng thái trực chiến 24/24 cho mọi thông báo.',
+          share: 'Thấy tin nhắn không có nghĩa là bạn bắt buộc phải trả lời ngay lập tức. Cho mình một khoảng lặng trước màn hình cũng là một cách tự chữa lành.\n\n(Ghi chép cộng đồng Tuệ Ngọc)',
+          body: `
+            <p>Rất nhiều căng thẳng hiện đại không đến từ biến cố lớn, mà đến từ hàng chục thông báo nhỏ rải rác từ sáng đến đêm khuya khiến hệ thần kinh không bao giờ thực sự được nghỉ.</p>
+            <blockquote>Kết nối bền lâu không đo bằng tốc độ trả lời tin nhắn trong 30 giây, mà đo bằng sự hiện diện thật sự khi bạn đủ tỉnh táo.</blockquote>
+            <h3>Ba thói quen nhỏ bảo vệ sự tĩnh lặng mỗi tối</h3>
+            <ul>
+              <li>Chọn một khung giờ cố định buổi tối để tắt thông báo nhóm chat không khẩn cấp.</li>
+              <li>Nói trước một lần thật nhẹ với đồng nghiệp/bạn thân về khung giờ bạn ít xem điện thoại.</li>
+              <li>Khi đang mệt mà nhận tin nhắn dài, hãy nhắn gọn: “Mình đã nhận tin, mai đầu óc thoáng hơn mình đọc kỹ rồi trả lời bạn nhé.”</li>
+            </ul>
+            <div class="modal-reflect"><strong>Hai câu hỏi tự chiêm nghiệm</strong>1. Khung giờ nào trong ngày mình muốn giữ hoàn toàn yên tĩnh, không tin nhắn công việc?<br/>2. Nếu tắt thông báo 1 tiếng tối nay, mình muốn dành 1 tiếng đó cho điều gì dịu dàng?</div>
+          `
+        }
+      ];
+
+      let activeCategory = 'all';
+      let currentModalArticle = null;
+      const postsGrid = document.getElementById('posts-grid');
+      const articleModal = document.getElementById('article-modal');
+      const modalCat = document.getElementById('modal-cat');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+
+      function renderPosts() {
+        if (!postsGrid) return;
+        const list = activeCategory === 'all' ? ARTICLES : ARTICLES.filter((a) => a.cat === activeCategory);
+        postsGrid.innerHTML = list
+          .map(
+            (a) => `
+            <button type="button" class="post-card" data-post-id="${a.id}">
+              <div>
+                <div class="post-meta-top">
+                  <span class="post-cat">${a.cat}</span>
+                  <span class="post-time">${a.time}</span>
+                </div>
+                <h3>${a.title}</h3>
+                <p>${a.excerpt}</p>
+              </div>
+              <span class="post-link">Đọc bài &amp; câu mẫu →</span>
+            </button>
+          `
+          )
+          .join('');
+
+        postsGrid.querySelectorAll('[data-post-id]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const found = ARTICLES.find((x) => x.id === card.getAttribute('data-post-id'));
+            if (!found || !articleModal || !modalCat || !modalTitle || !modalBody) return;
+            currentModalArticle = found;
+            modalCat.textContent = `${found.cat} · ${found.time} · Tuệ Ngọc`;
+            modalTitle.textContent = found.title;
+            modalBody.innerHTML = found.body;
+            articleModal.classList.add('open');
+          });
+        });
+      }
+
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCategory = pill.getAttribute('data-cat') || 'all';
+          document.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('active', p === pill));
+          renderPosts();
+        });
+      });
+
+      document.getElementById('copy-article-btn')?.addEventListener('click', () => {
+        if (currentModalArticle) copyText(currentModalArticle.share, 'Đã chép bản rút gọn để chia sẻ!');
+      });
+      document.getElementById('close-article-btn')?.addEventListener('click', () => articleModal?.classList.remove('open'));
+      articleModal?.addEventListener('click', (e) => { if (e.target === articleModal) articleModal.classList.remove('open'); });
+      renderPosts();
+
+      // ====== 2. THỞ CHẬM 4-2-6 ======
       const breathBtn = document.getElementById('breath-btn');
       const breathRing = document.getElementById('breath-ring');
       const breathCue = document.getElementById('breath-cue');
@@ -631,7 +1218,7 @@
         }
       });
 
-      // ====== 2. ÂM THANH THIÊN NHIÊN WEB AUDIO ======
+      // ====== 3. ÂM THANH THIÊN NHIÊN WEB AUDIO ======
       let audioCtx = null;
       let currentNodes = [];
       let masterGain = null;
@@ -727,7 +1314,7 @@
         mp3Player.play().catch(() => {});
       });
 
-      // ====== 3. TỰ SOI 3 CÂU & MẪU CÂU RANH GIỚI ======
+      // ====== 4. TỰ SOI 3 CÂU & 5 TAB CÂU MẪU ======
       const checks = document.querySelectorAll('.boundary-check');
       const resultEl = document.getElementById('check-result');
       const updateCheck = () => {
@@ -749,47 +1336,9 @@
         });
       });
 
-      // ====== 4. TỦ 3 BÀI CHIA SẺ ======
-      const articles = {
-        'ranh-gioi': {
-          cat: 'Bài chia sẻ mở đầu · Tuệ Ngọc',
-          title: 'Chữa lành các mối quan hệ bắt đầu từ đường ranh giới rõ ràng',
-          html: '<p>Nhiều khi một mối quan hệ trở nên nặng nề không phải vì hai người hết thương nhau, mà vì cả hai đã im lặng chịu đựng quá lâu. Chữa lành bắt đầu từ việc trung thực với giới hạn của chính mình.</p><blockquote>Khi bạn nói rõ giới hạn của mình một cách bình tĩnh, bạn đang trao cho người thương cơ hội để yêu thương và tôn trọng bạn đúng cách.</blockquote><h3>Ba bước nhỏ để bắt đầu</h3><p>• <strong>Chậm lại một nhịp</strong> trước khi vội gật đầu.<br/>• <strong>Rõ ràng nhưng ấm áp</strong> bằng ngôi “mình/con”.<br/>• <strong>Tôn trọng nhịp độ</strong> chữa lành của cả hai bên.</p>'
-        },
-        'gia-dinh': {
-          cat: 'Mối quan hệ gia đình · Tuệ Ngọc',
-          title: 'Giữ sự ấm áp với gia đình mà không đánh mất khoảng thở riêng',
-          html: '<p>Đằng sau nhiều lời góp ý của cha mẹ thường là sự lo âu và tình thương. Khi ta mở đầu bằng sự ghi nhận thiện ý, bầu không khí cuộc trò chuyện sẽ dịu xuống rất nhiều.</p><blockquote>Ta có thể trân trọng tình thương của gia đình mà vẫn giữ quyền lựa chọn nhịp sống phù hợp với mình.</blockquote><p>Hãy giữ giọng ấm thay vì đối đầu: “Con đã lắng nghe góp ý của cả nhà, chuyện này con xin phép tự cân nhắc thêm rồi chia sẻ khi sẵn sàng nhé.”</p>'
-        },
-        'noi-khong': {
-          cat: 'Chăm sóc bản thân · Tuệ Ngọc',
-          title: 'Học cách nói “không” dịu dàng mà bớt thấy áy náy',
-          html: '<p>Cảm giác hơi ngại khi lần đầu đặt ranh giới chỉ là phản ứng khi bạn bước ra khỏi thói quen cũ — không có nghĩa bạn đang làm sai hay ích kỷ.</p><blockquote>Một lời từ chối rõ ràng và tử tế luôn lành mạnh hơn một lời đồng ý miễn cưỡng đầy mệt mỏi.</blockquote><p>Công thức hai vế rất gọn: “Mình rất vui khi bạn nghĩ tới mình, nhưng tuần này lịch mình đã kín nên mình không tham gia được. Hẹn bạn dịp khác nhé.”</p>'
-        }
-      };
-
-      const articleModal = document.getElementById('article-modal');
-      const modalCat = document.getElementById('modal-cat');
-      const modalTitle = document.getElementById('modal-title');
-      const modalBody = document.getElementById('modal-body');
-
-      document.querySelectorAll('.post-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          const key = card.getAttribute('data-post');
-          const data = key ? articles[key] : null;
-          if (!data || !articleModal || !modalCat || !modalTitle || !modalBody) return;
-          modalCat.textContent = data.cat;
-          modalTitle.textContent = data.title;
-          modalBody.innerHTML = data.html;
-          articleModal.classList.add('open');
-        });
-      });
-
-      document.getElementById('close-article-btn')?.addEventListener('click', () => articleModal?.classList.remove('open'));
-      articleModal?.addEventListener('click', (e) => { if (e.target === articleModal) articleModal.classList.remove('open'); });
-
       // ====== 5. HỆ THỐNG ĐĂNG NHẬP SQLITE (CLOUDFLARE D1) ======
       const authOpenBtn = document.getElementById('auth-open-btn');
+      const joinCommunityBtn = document.getElementById('join-community-btn');
       const authModal = document.getElementById('auth-modal');
       const authModalBox = document.getElementById('auth-modal-box');
       const authModalTitle = document.getElementById('auth-modal-title');
@@ -910,7 +1459,10 @@
           }
 
           adminPanel?.classList.toggle('hidden', !isAdmin);
-          if (isAdmin) loadAdminUsers();
+          if (isAdmin) {
+            loadAdminUsers();
+            loadAdminRegistrations();
+          }
         } else {
           guestView?.classList.remove('hidden');
           userView?.classList.add('hidden');
@@ -1017,13 +1569,15 @@
         });
       }
 
-      authOpenBtn?.addEventListener('click', async () => {
+      const openAuthModal = async () => {
         showAlert('');
         await loadAuthState();
         renderAuthModalContent();
         authModal?.classList.add('open');
-      });
+      };
 
+      authOpenBtn?.addEventListener('click', openAuthModal);
+      joinCommunityBtn?.addEventListener('click', openAuthModal);
       document.getElementById('close-auth-btn')?.addEventListener('click', () => authModal?.classList.remove('open'));
       authModal?.addEventListener('click', (e) => { if (e.target === authModal) authModal.classList.remove('open'); });
       document.getElementById('refresh-users-btn')?.addEventListener('click', loadAdminUsers);
@@ -1138,6 +1692,209 @@
           loadAdminUsers();
         }
       });
+
+      // ====== 6. ĐĂNG KÝ 4 PHÒNG CHIA SẺ ẨN DANH & QUẢN TRỊ ĐƠN (SQLITE D1) ======
+      const ROOM_CONFIGS = {
+        'hon-nhan': {
+          label: 'Phòng 01: Hôn nhân & Gia đình',
+          questions: [
+            { id: 'q1', label: '1. Điều đang khiến bạn mỏi mệt hoặc nặng lòng nhất trong gia đình lúc này? (tùy chọn)', placeholder: 'vd: Giao tiếp vợ chồng, áp lực hai bên gia đình, cảm giác cô đơn...' },
+            { id: 'q2', label: '2. Khi mâu thuẫn xảy ra, điều gì khiến bạn khó mở lời nhất? (tùy chọn)', placeholder: 'Có thể ghi ngắn 1–2 dòng hoặc bỏ qua' },
+            { id: 'q3', label: '3. Bạn đang cần điều gì hơn lúc này? (tùy chọn)', placeholder: 'vd: Được lắng nghe không phán xét / Giữ bình tĩnh / Đặt ranh giới' },
+            { id: 'q4', label: '4. Ngoài gia đình, bạn có người thân/bạn bè an toàn để tâm sự không? (tùy chọn)', placeholder: 'vd: Có / Ít / Chưa có' },
+          ],
+        },
+        'cong-so': {
+          label: 'Phòng 02: Công việc & Công sở độc hại',
+          questions: [
+            { id: 'q1', label: '1. Áp lực lớn nhất nơi làm việc hiện tại của bạn đến từ đâu? (tùy chọn)', placeholder: 'vd: Quá tải, thiếu ranh giới giờ nghỉ, cách ứng xử gây tổn thương...' },
+            { id: 'q2', label: '2. Căng thẳng công việc đang ảnh hưởng rõ nhất tới phần nào của bạn? (tùy chọn)', placeholder: 'vd: Giấc ngủ, cảm xúc khi về nhà, sự tự tin...' },
+            { id: 'q3', label: '3. Bạn muốn buổi chia sẻ tập trung vào giải tỏa nhẹ lòng hay đặt ranh giới công sở? (tùy chọn)', placeholder: 'vd: Giải tỏa / Học câu mẫu ranh giới / Cả hai' },
+            { id: 'q4', label: '4. Có từ khóa hay chủ đề nào bạn muốn người điều phối tránh nhắc sâu không? (tùy chọn)', placeholder: 'Bỏ trống nếu không có' },
+          ],
+        },
+        'tu-ky': {
+          label: 'Phòng 03: Cha mẹ có con trong phổ tự kỷ (18+)',
+          questions: [
+            { id: 'q1', label: '1. Bé nhà bạn đang ở nhóm tuổi nào? (tùy chọn — không ghi tên thật của bé)', placeholder: 'vd: Dưới 3 tuổi / 3–6 tuổi / Tiểu học / Lớn hơn' },
+            { id: 'q2', label: '2. Tuần gần đây, khoảnh khắc nào khiến chính bạn (người chăm sóc) thấy kiệt sức nhất? (tùy chọn)', placeholder: 'Chỉ cần viết ngắn điều bạn thấy thoải mái chia sẻ' },
+            { id: 'q3', label: '3. Hiện bạn có người đỡ đần thời gian nghỉ hay đơn vị chuyên môn đồng hành cùng bé chưa? (tùy chọn)', placeholder: 'vd: Có gia đình phụ / Có trung tâm can thiệp / Chủ yếu tự xoay xở' },
+            { id: 'q4', label: '4. Điều nhỏ nhất giúp bạn thấy được nâng đỡ trong phòng này là gì? (tùy chọn)', placeholder: 'vd: Gặp phụ huynh cùng hoàn cảnh, được lắng nghe cảm xúc riêng...' },
+          ],
+        },
+        'vi-thanh-nien': {
+          label: 'Phòng 04: Cha mẹ có con tuổi vị thành niên (18+)',
+          questions: [
+            { id: 'q1', label: '1. Con bạn hiện đang trong giai đoạn nào? (tùy chọn — không ghi tên thật của con)', placeholder: 'vd: 10–12 tuổi / THCS 13–15 tuổi / THPT 16–17 tuổi' },
+            { id: 'q2', label: '2. Điều gì khiến bạn lo lắng hoặc dễ mất bình tĩnh nhất khi trò chuyện cùng con? (tùy chọn)', placeholder: 'vd: Con ít nói chuyện, chuyện học tập/điện thoại, khoảng cách thế hệ...' },
+            { id: 'q3', label: '3. Sau mỗi lần căng thẳng với con, cảm xúc thường đọng lại nhiều nhất ở bạn là gì? (tùy chọn)', placeholder: 'vd: Lo âu, bất lực, áy náy, mệt mỏi...' },
+            { id: 'q4', label: '4. Bạn mong tìm thấy điều gì trong buổi chia sẻ cùng các phụ huynh khác? (tùy chọn)', placeholder: 'Có thể ghi ngắn hoặc bỏ qua' },
+          ],
+        },
+      };
+
+      const roomModal = document.getElementById('room-modal');
+      const roomSelect = document.getElementById('rr-room');
+      const roomQuestionsWrap = document.getElementById('room-specific-questions');
+      const roomAlert = document.getElementById('room-alert');
+      const roomRegForm = document.getElementById('room-reg-form');
+
+      function showRoomAlert(msg, type = 'info') {
+        if (!roomAlert) return;
+        if (!msg) {
+          roomAlert.className = 'alert-box hidden';
+          roomAlert.textContent = '';
+          return;
+        }
+        roomAlert.className = `alert-box alert-${type}`;
+        roomAlert.textContent = msg;
+      }
+
+      function renderRoomQuestions(roomKey) {
+        if (!roomQuestionsWrap) return;
+        const cfg = ROOM_CONFIGS[roomKey] || ROOM_CONFIGS['hon-nhan'];
+        roomQuestionsWrap.innerHTML = cfg.questions
+          .map(
+            (q) => `
+            <div class="form-group">
+              <label for="rr-${q.id}">${escapeHtml(q.label)}</label>
+              <input id="rr-${q.id}" data-qlabel="${escapeHtml(q.label)}" class="form-input room-q-input" type="text" placeholder="${escapeHtml(q.placeholder)}" />
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      document.querySelectorAll('.open-room-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const roomKey = btn.getAttribute('data-room') || 'hon-nhan';
+          if (roomSelect) roomSelect.value = roomKey;
+          showRoomAlert('');
+          renderRoomQuestions(roomKey);
+          roomModal?.classList.add('open');
+        });
+      });
+
+      roomSelect?.addEventListener('change', () => renderRoomQuestions(roomSelect.value));
+      document.getElementById('close-room-btn')?.addEventListener('click', () => roomModal?.classList.remove('open'));
+      roomModal?.addEventListener('click', (e) => { if (e.target === roomModal) roomModal.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') roomModal?.classList.remove('open'); });
+
+      roomRegForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        showRoomAlert('');
+        const c18 = document.getElementById('rr-c18')?.checked;
+        const csafe = document.getElementById('rr-csafe')?.checked;
+        const cpriv = document.getElementById('rr-cpriv')?.checked;
+        if (!c18 || !csafe || !cpriv) {
+          showRoomAlert('Vui lòng tích chọn đủ 3 ô xác nhận độ tuổi 18+ và thỏa thuận an toàn trước khi gửi.', 'error');
+          return;
+        }
+        const answers = {};
+        document.querySelectorAll('.room-q-input').forEach((inp) => {
+          const val = (inp.value || '').trim();
+          const lbl = inp.getAttribute('data-qlabel') || inp.id;
+          if (val) answers[lbl] = val;
+        });
+
+        const payload = {
+          room_key: roomSelect?.value || 'hon-nhan',
+          nickname: document.getElementById('rr-nickname')?.value || '',
+          telegram_handle: document.getElementById('rr-telegram')?.value || '',
+          participation_style: document.getElementById('rr-style')?.value || '',
+          preferred_time: document.getElementById('rr-time')?.value || '',
+          expectation: document.getElementById('rr-expectation')?.value || '',
+          grounding_note: document.getElementById('rr-grounding')?.value || '',
+          confirmed_18_plus: Boolean(c18),
+          agreed_safety: Boolean(csafe && cpriv),
+          answers,
+        };
+
+        const res = await apiFetch('/api/rooms/register', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          showRoomAlert(res.data.error || 'Chưa gửi được đơn đăng ký. Bạn thử lại nhé.', 'error');
+          return;
+        }
+        roomRegForm.reset();
+        renderRoomQuestions(payload.room_key);
+        showRoomAlert(res.data.message || 'Đăng ký thành công!', 'ok');
+        showToast('Đã gửi đăng ký phòng chia sẻ ẩn danh!');
+      });
+
+      async function loadAdminRegistrations() {
+        const tbody = document.getElementById('admin-regs-tbody');
+        if (!tbody) return;
+        const roomFilter = document.getElementById('admin-room-filter')?.value || '';
+        tbody.innerHTML = '<tr><td colspan="5">Đang tải đơn đăng ký từ SQLite...</td></tr>';
+        const query = roomFilter ? `?room=${encodeURIComponent(roomFilter)}` : '';
+        const res = await apiFetch(`/api/admin/registrations${query}`, { method: 'GET' });
+        if (!res.ok) {
+          tbody.innerHTML = `<tr><td colspan="5">${escapeHtml(res.data.error || 'Không tải được danh sách đơn.')}</td></tr>`;
+          return;
+        }
+        const list = res.data.registrations || [];
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">Chưa có đơn đăng ký nào cho lựa chọn này.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list
+          .map((r) => {
+            const roomName = ROOM_CONFIGS[r.room_key]?.label || r.room_key;
+            const ansEntries = Object.entries(r.answers || {});
+            const ansHtml = ansEntries.length
+              ? ansEntries.map(([k, v]) => `<div>• <strong>${escapeHtml(k.replace(/ \(tùy chọn.*?\)/g, ''))}:</strong> ${escapeHtml(v)}</div>`).join('')
+              : '<span style="color:var(--muted);">Không điền câu mở</span>';
+            return `
+              <tr>
+                <td>#${r.id}</td>
+                <td>
+                  <div style="font-weight:500;color:var(--ink);">${escapeHtml(roomName)}</div>
+                  <div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(r.preferred_time || 'Chưa ghi giờ')} · ${escapeHtml(r.created_at)}</div>
+                </td>
+                <td>
+                  <div><strong>${escapeHtml(r.nickname)}</strong></div>
+                  <div style="font-size:0.76rem;color:var(--sage-dark);">${escapeHtml(r.telegram_handle)}</div>
+                  <div style="font-size:0.72rem;color:var(--muted);">${escapeHtml(r.participation_style)}</div>
+                </td>
+                <td>
+                  ${r.expectation ? `<div style="font-size:0.78rem;"><strong>Mong đợi:</strong> ${escapeHtml(r.expectation)}</div>` : ''}
+                  ${r.grounding_note ? `<div style="font-size:0.76rem;color:var(--earth-dark);"><strong>Tự dịu lại:</strong> ${escapeHtml(r.grounding_note)}</div>` : ''}
+                  <details style="margin-top:0.25rem;">
+                    <summary style="cursor:pointer;font-size:0.75rem;color:var(--sage-dark);">Xem câu trả lời (${ansEntries.length})</summary>
+                    <div class="reg-answers">${ansHtml}</div>
+                  </details>
+                </td>
+                <td>
+                  <select class="form-select admin-reg-status" data-rid="${r.id}" style="padding:0.35rem 0.5rem;font-size:0.76rem;">
+                    <option value="pending" ${r.status === 'pending' ? 'selected' : ''}>Chờ mời</option>
+                    <option value="invited" ${r.status === 'invited' ? 'selected' : ''}>Đã mời Telegram</option>
+                    <option value="completed" ${r.status === 'completed' ? 'selected' : ''}>Hoàn tất</option>
+                    <option value="archived" ${r.status === 'archived' ? 'selected' : ''}>Lưu trữ</option>
+                  </select>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        tbody.querySelectorAll('.admin-reg-status').forEach((sel) => {
+          sel.addEventListener('change', async () => {
+            const rid = sel.getAttribute('data-rid');
+            const upd = await apiFetch(`/api/admin/registrations/${rid}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ status: sel.value }),
+            });
+            showAlert(upd.ok ? 'Đã cập nhật trạng thái đơn đăng ký.' : upd.data.error, upd.ok ? 'ok' : 'error');
+          });
+        });
+      }
+
+      document.getElementById('refresh-regs-btn')?.addEventListener('click', loadAdminRegistrations);
+      document.getElementById('admin-room-filter')?.addEventListener('change', loadAdminRegistrations);
+      renderRoomQuestions('hon-nhan');
 
       loadAuthState();
     </script>
