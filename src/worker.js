@@ -14,6 +14,8 @@ const DEFAULT_ADMIN_PROFILE = {
 };
 
 const VALID_ROLES = new Set(['admin', 'moderator', 'member']);
+const VALID_ROOMS = new Set(['hon-nhan', 'cong-so', 'tu-ky', 'vi-thanh-nien', 'chanh-niem']);
+const VALID_REG_STATUSES = new Set(['pending', 'invited', 'completed', 'archived']);
 
 function jsonResponse(data, status = 200, extraHeaders = {}) {
   const headers = new Headers({
@@ -235,9 +237,63 @@ async function ensureSchemaAndSeed(env) {
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
       )
     `),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS room_registrations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        room_key TEXT NOT NULL,
+        nickname TEXT NOT NULL,
+        telegram_handle TEXT NOT NULL,
+        participation_style TEXT NOT NULL DEFAULT 'listen',
+        preferred_time TEXT DEFAULT '',
+        expectation TEXT DEFAULT '',
+        answers_json TEXT NOT NULL DEFAULT '{}',
+        grounding_note TEXT DEFAULT '',
+        confirmed_18_plus INTEGER NOT NULL DEFAULT 1 CHECK (confirmed_18_plus = 1),
+        agreed_safety INTEGER NOT NULL DEFAULT 1 CHECK (agreed_safety = 1),
+        status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'invited', 'completed', 'archived')),
+        admin_note TEXT DEFAULT '',
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+      )
+    `),
     db.prepare('CREATE INDEX IF NOT EXISTS idx_sessions_token_hash ON sessions(token_hash)'),
     db.prepare('CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions(user_id)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS idx_room_reg_room_key ON room_registrations(room_key)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS idx_room_reg_status ON room_registrations(status)'),
   ]);
+
+  // Tự động nâng cấp bảng room_registrations cũ (nếu đang khóa cứng 4 phòng) để hỗ trợ thêm Phòng 05 Chánh niệm mà không mất dữ liệu
+  const regSchemaRow = await db
+    .prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'room_registrations'")
+    .first();
+  if (regSchemaRow?.sql && regSchemaRow.sql.includes('CHECK (room_key IN')) {
+    await db.batch([
+      db.prepare(`
+        CREATE TABLE IF NOT EXISTS room_registrations_v2 (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          room_key TEXT NOT NULL,
+          nickname TEXT NOT NULL,
+          telegram_handle TEXT NOT NULL,
+          participation_style TEXT NOT NULL DEFAULT 'listen',
+          preferred_time TEXT DEFAULT '',
+          expectation TEXT DEFAULT '',
+          answers_json TEXT NOT NULL DEFAULT '{}',
+          grounding_note TEXT DEFAULT '',
+          confirmed_18_plus INTEGER NOT NULL DEFAULT 1 CHECK (confirmed_18_plus = 1),
+          agreed_safety INTEGER NOT NULL DEFAULT 1 CHECK (agreed_safety = 1),
+          status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'invited', 'completed', 'archived')),
+          admin_note TEXT DEFAULT '',
+          created_at TEXT NOT NULL DEFAULT (datetime('now')),
+          updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )
+      `),
+      db.prepare('INSERT INTO room_registrations_v2 SELECT * FROM room_registrations'),
+      db.prepare('DROP TABLE room_registrations'),
+      db.prepare('ALTER TABLE room_registrations_v2 RENAME TO room_registrations'),
+      db.prepare('CREATE INDEX IF NOT EXISTS idx_room_reg_room_key ON room_registrations(room_key)'),
+      db.prepare('CREATE INDEX IF NOT EXISTS idx_room_reg_status ON room_registrations(status)'),
+    ]);
+  }
 
   let adminCountRow = await db
     .prepare("SELECT COUNT(*) AS count FROM users WHERE role = 'admin'")
@@ -647,6 +703,162 @@ async function handleApi(request, env, url) {
       const updated = await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(targetId).first();
       return jsonResponse({ ok: true, message: 'Đã cập nhật tài khoản.', user: sanitizeUser(updated) });
     }
+
+    // Quản trị danh sách đăng ký 4 phòng chia sẻ ẩn danh
+    if (path === '/api/admin/registrations' && method === 'GET') {
+      const roomFilter = url.searchParams.get('room');
+      let stmt;
+      if (roomFilter && VALID_ROOMS.has(roomFilter)) {
+        stmt = env.DB.prepare(
+          'SELECT * FROM room_registrations WHERE room_key = ? ORDER BY id DESC LIMIT 200'
+        ).bind(roomFilter);
+      } else {
+        stmt = env.DB.prepare('SELECT * FROM room_registrations ORDER BY id DESC LIMIT 200');
+      }
+      const { results } = await stmt.all();
+      const registrations = (results || []).map((row) => {
+        let answers = {};
+        try {
+          answers = JSON.parse(row.answers_json || '{}');
+        } catch {
+          answers = {};
+        }
+        return {
+          id: row.id,
+          room_key: row.room_key,
+          nickname: row.nickname,
+          telegram_handle: row.telegram_handle,
+          participation_style: row.participation_style,
+          preferred_time: row.preferred_time || '',
+          expectation: row.expectation || '',
+          answers,
+          grounding_note: row.grounding_note || '',
+          status: row.status,
+          admin_note: row.admin_note || '',
+          created_at: row.created_at,
+          updated_at: row.updated_at,
+        };
+      });
+      return jsonResponse({ ok: true, registrations });
+    }
+
+    const regIdMatch = path.match(/^\/api\/admin\/registrations\/(\d+)$/);
+    if (regIdMatch && method === 'PATCH') {
+      const regId = Number.parseInt(regIdMatch[1], 10);
+      const parsed = await readJsonBody(request);
+      if (!parsed.ok) return jsonResponse({ ok: false, error: parsed.error }, parsed.status);
+
+      const existing = await env.DB.prepare('SELECT * FROM room_registrations WHERE id = ?')
+        .bind(regId)
+        .first();
+      if (!existing) return jsonResponse({ ok: false, error: 'Không tìm thấy đơn đăng ký.' }, 404);
+
+      const nextStatus =
+        parsed.body.status !== undefined ? String(parsed.body.status) : existing.status;
+      if (!VALID_REG_STATUSES.has(nextStatus)) {
+        return jsonResponse({ ok: false, error: 'Trạng thái không hợp lệ.' }, 400);
+      }
+      const nextNote =
+        parsed.body.admin_note !== undefined
+          ? String(parsed.body.admin_note).trim().slice(0, 300)
+          : existing.admin_note || '';
+
+      await env.DB.prepare(
+        "UPDATE room_registrations SET status = ?, admin_note = ?, updated_at = datetime('now') WHERE id = ?"
+      )
+        .bind(nextStatus, nextNote, regId)
+        .run();
+
+      return jsonResponse({ ok: true, message: 'Đã cập nhật trạng thái đơn đăng ký.' });
+    }
+  }
+
+  // Đăng ký phòng chia sẻ đồng đẳng ẩn danh (công khai, có xác nhận 18+ & an toàn)
+  if (path === '/api/rooms/register' && method === 'POST') {
+    const parsed = await readJsonBody(request);
+    if (!parsed.ok) return jsonResponse({ ok: false, error: parsed.error }, parsed.status);
+
+    const { body } = parsed;
+    const roomKey = String(body.room_key || '').trim();
+    if (!VALID_ROOMS.has(roomKey)) {
+      return jsonResponse({ ok: false, error: 'Vui lòng chọn một phòng chia sẻ hợp lệ.' }, 400);
+    }
+
+    const nickname = String(body.nickname || '').trim();
+    if (nickname.length < 2 || nickname.length > 50) {
+      return jsonResponse({ ok: false, error: 'Biệt danh cần dài từ 2 đến 50 ký tự.' }, 400);
+    }
+
+    let telegram = String(body.telegram_handle || '').trim();
+    if (telegram && !telegram.startsWith('@')) telegram = `@${telegram}`;
+    if (!/^@[a-zA-Z0-9_]{4,35}$/.test(telegram)) {
+      return jsonResponse(
+        {
+          ok: false,
+          error: 'Tài khoản Telegram (@username) cần gồm 4–35 ký tự chữ không dấu, số hoặc dấu gạch dưới (vd: @ten_cua_ban).',
+        },
+        400
+      );
+    }
+
+    if (!body.confirmed_18_plus) {
+      return jsonResponse({ ok: false, error: 'Bạn cần xác nhận đủ 18 tuổi trở lên để tham gia.' }, 400);
+    }
+    if (!body.agreed_safety) {
+      return jsonResponse(
+        { ok: false, error: 'Vui lòng xác nhận các thỏa thuận an toàn và tôn trọng ẩn danh trước khi gửi.' },
+        400
+      );
+    }
+
+    const participationStyle = String(body.participation_style || 'Chỉ ngồi nghe trước').trim().slice(0, 100);
+    const preferredTime = String(body.preferred_time || '').trim().slice(0, 120);
+    const expectation = String(body.expectation || '').trim().slice(0, 500);
+    const groundingNote = String(body.grounding_note || '').trim().slice(0, 300);
+
+    const rawAnswers = body.answers && typeof body.answers === 'object' ? body.answers : {};
+    const cleanAnswers = {};
+    for (const [k, v] of Object.entries(rawAnswers).slice(0, 8)) {
+      const key = String(k).trim().slice(0, 80);
+      const val = String(v ?? '').trim().slice(0, 500);
+      if (key && val) cleanAnswers[key] = val;
+    }
+
+    const insertRes = await env.DB.prepare(`
+      INSERT INTO room_registrations (
+        room_key, nickname, telegram_handle, participation_style, preferred_time,
+        expectation, answers_json, grounding_note, confirmed_18_plus, agreed_safety, status
+      )
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, 1, 'pending')
+    `)
+      .bind(
+        roomKey,
+        nickname,
+        telegram,
+        participationStyle,
+        preferredTime,
+        expectation,
+        JSON.stringify(cleanAnswers),
+        groundingNote
+      )
+      .run();
+
+    console.log(
+      JSON.stringify({
+        event: 'room_registered',
+        registrationId: insertRes.meta?.last_row_id,
+        roomKey,
+      })
+    );
+
+    return jsonResponse(
+      {
+        ok: true,
+        message:
+          'Đã ghi nhận đăng ký ẩn danh của bạn! Khi đủ nhóm (tối đa 5 thành viên/phòng), quản trị viên Trạm Chữa Lành sẽ liên hệ mời qua Telegram theo tài khoản bạn đã gửi.',
+      },
+      201
+    );
   }
 
   return jsonResponse({ ok: false, error: 'Không tìm thấy đường dẫn API.' }, 404);

@@ -1,6 +1,6 @@
--- Cơ sở dữ liệu SQLite (Cloudflare D1) cho website Tuệ Ngọc
--- Gồm 3 bảng: users (tài khoản), sessions (phiên đăng nhập), room_registrations (đăng ký 4 phòng chia sẻ ẩn danh)
--- Chú ý: Worker (src/worker.js) cũng tự động tạo đủ 3 bảng này nếu chưa tồn tại.
+-- Cơ sở dữ liệu SQLite (Cloudflare D1) cho website Trạm Chữa Lành
+-- Gồm 3 bảng: users (tài khoản), sessions (phiên đăng nhập), room_registrations (đăng ký 5 phòng chia sẻ ẩn danh)
+-- Chú ý: Worker (src/worker.js) cũng tự động tạo và nâng cấp đủ 3 bảng này nếu chưa tồn tại.
 
 PRAGMA foreign_keys = ON;
 
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 
 CREATE TABLE IF NOT EXISTS room_registrations (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  room_key TEXT NOT NULL CHECK (room_key IN ('hon-nhan', 'cong-so', 'tu-ky', 'vi-thanh-nien')),
+  room_key TEXT NOT NULL,
   nickname TEXT NOT NULL,
   telegram_handle TEXT NOT NULL,
   participation_style TEXT NOT NULL DEFAULT 'listen',
